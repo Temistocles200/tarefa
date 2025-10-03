@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTS Simples</title>
+</head>
+<body>
+    <h1>Texto para Fala - Funcionando</h1>
+    
+    <textarea id="texto" placeholder="Digite seu texto..." rows="4" cols="50"></textarea><br><br>
+    
+    <button onclick="gerarAudio()">🎤 Gerar Áudio</button>
+    <button onclick="pararAudio()">⏹️ Parar</button><br><br>
+    
+    <audio id="player" controls style="display:none;"></audio>
+    
+    <div id="status"></div>
+    
+    <script>
+    let currentAudio = null;
+    
+    async function gerarAudio() {
+        const texto = document.getElementById('texto').value.trim();
+        if (!texto) {
+            alert('Digite um texto primeiro!');
+            return;
+        }
+        
+        document.getElementById('status').innerHTML = 'Gerando áudio...';
+        
+        try {
+            // Método 1: Via servidor
+            const response = await fetch('tts-simple.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: texto })
+            });
+            
+            if (response.headers.get('content-type').includes('audio')) {
+                // Recebeu áudio diretamente
+                const blob = await response.blob();
+                playAudio(URL.createObjectURL(blob));
+            } else {
+                // Recebeu URL, usa método direto
+                const data = await response.json();
+                if (data.audio_url) {
+                    playAudio(data.audio_url);
+                } else {
+                    // Método 2: Direto no navegador
+                    const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=pt-br&client=tw-ob&q=${encodeURIComponent(texto)}`;
+                    playAudio(url);
+                }
+            }
+            
+        } catch (error) {
+            // Método 3: Fallback direto
+            const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=pt-br&client=tw-ob&q=${encodeURIComponent(texto)}`;
+            playAudio(url);
+        }
+    }
+    
+    function playAudio(url) {
+        const player = document.getElementById('player');
+        player.src = url;
+        player.style.display = 'block';
+        player.play();
+        currentAudio = player;
+        document.getElementById('status').innerHTML = '✅ Áudio gerado com sucesso!';
+    }
+    
+    function pararAudio() {
+        if (currentAudio) {
+            currentAudio.pause();
+            currentAudio.currentTime = 0;
+        }
+    }
+    </script>
+</body>
+</html>

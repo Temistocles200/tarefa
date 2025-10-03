@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Voice Remixing — UI mockup</title>
+  <style>
+    :root{
+      --bg:#f3f4f6;
+      --panel:#ffffff;
+      --muted:#6b7280;
+      --accent:#0ea5a4;
+      --card-radius:14px;
+      --panel-radius:18px;
+      --shadow: 0 10px 30px rgba(15,23,42,0.12);
+      --glass: rgba(255,255,255,0.7);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,var(--bg), #eef2f7 120%); height:100vh; display:flex; align-items:center; justify-content:center; padding:30px;
+    }
+
+    
+    .device{
+      width:380px; max-width:92vw; height:680px; border-radius:26px; background:linear-gradient(180deg,#fff 0%,#fbfdff 100%); box-shadow:0 18px 50px rgba(2,6,23,0.12); padding:18px; position:relative; overflow:hidden;
+    }
+
+    
+    .panel{
+      width: calc(100% - 18px); height: calc(100% - 18px); background:var(--panel); border-radius:var(--panel-radius); box-shadow:var(--shadow); padding:18px; overflow:auto; position:relative; border:1px solid rgba(15,23,42,0.04);
+    }
+
+   
+    .panel::-webkit-scrollbar{width:10px}
+    .panel::-webkit-scrollbar-track{background:transparent}
+    .panel::-webkit-scrollbar-thumb{background:linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.08)); border-radius:999px}
+
+    .heading{
+      font-weight:600; font-size:15px; margin:6px 6px 14px 6px; color:#111827;
+    }
+    .subtitle{color:var(--muted); font-size:13px; margin:0 6px 18px 6px}
+
+    .cards{
+      display:flex; flex-direction:column; gap:14px; padding-bottom:30px;
+    }
+
+    .card{
+      display:flex; gap:12px; align-items:center; padding:12px; border-radius:12px; background:linear-gradient(180deg, rgba(250,250,252,0.7), rgba(255,255,255,0.6)); border:1px solid rgba(15,23,42,0.03);
+    }
+
+    .thumb{
+      width:120px; min-width:96px; height:72px; border-radius:10px; overflow:hidden; position:relative; flex-shrink:0; box-shadow:0 6px 16px rgba(2,6,23,0.06);
+    }
+
+    
+    .thumb svg{width:100%; height:100%; display:block}
+
+    .card-body{flex:1}
+    .card-title{font-size:16px; font-weight:700; margin:0 0 6px 0; color:#0f172a}
+    .card-desc{margin:0; font-size:13px; color:var(--muted); line-height:1.25}
+    .time{font-size:12px; color:var(--muted); margin-top:8px}
+
+   
+    .small-thumb{width:64px; height:52px; border-radius:8px}
+
+    
+    @media (max-width:420px){
+      .device{height:640px}
+      .thumb{width:100px;height:64px}
+    }
+  </style>
+</head>
+<body>
+  <div class="device" role="application" aria-label="Mock device showing feed">
+    <div class="panel" id="panel">
+      <h2 class="heading">Remixagem de Voz está disponível</h2>
+      <p class="subtitle">Reimagine IVCs, PVCs ou Designed Voices. Altere gênero, idade, sotaque, entonação ou ambiente de gravação para criar novos personagens e Agentes.</p>
+
+      <div class="cards">
+        
+        <article class="card">
+          <div class="thumb">
+           
+            <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#0ea5a4" stop-opacity="0.85"/>
+                  <stop offset="1" stop-color="#0b83ff" stop-opacity="0.9"/>
+                </linearGradient>
+                <filter id="noise">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+                  <feColorMatrix type="saturate" values="0"/>
+                  <feBlend mode="overlay"/>
+                </filter>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#g)"/>
+              <g opacity="0.12">
+                <rect width="100%" height="100%" fill="url(#g)" filter="url(#noise)" />
+              </g>
+              <text x="18" y="150" font-family="Inter, Arial" font-weight="700" font-size="22" fill="rgba(255,255,255,0.95)">Voice Remixing</text>
+              <text x="18" y="176" font-family="Inter, Arial" font-weight="600" font-size="14" fill="rgba(255,255,255,0.85)">(alpha)</text>
+            </svg>
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">Voice Remixing (alpha)</h3>
+            <p class="card-desc">Reimagine IVCs, PVCs ou Designed Voices. Altere gênero, idade, sotaque e entonação para criar novos personagens e Agentes.</p>
+            <div class="time">cerca de 23 horas atrás</div>
+          </div>
+        </article>
+
+       
+        <article class="card">
+          <div class="thumb small-thumb">
+            <svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#ef4444"/></linearGradient>
+              </defs>
+              <rect width="100%" height="100%" rx="8" fill="url(#og)"/>
+              <g opacity="0.12"><rect width="100%" height="100%" fill="#000"/></g>
+            </svg>
+          </div>
+
+          <div class="card-body">
+            <h3 class="card-title">Apresentando testes para agentes ElevenLabs</h3>
+            <p class="card-desc">Nosso novo recurso de Testes para ElevenLabs Agents permite que você lance agentes conversacionais com confiança.</p>
+            <div class="time">3 dias atrás</div>
+          </div>
+        </article>
+
+       
+        <article class="card">
+          <div class="thumb small-thumb">
+            <svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100%" height="100%" rx="8" fill="#0ea5a4"/>
+            </svg>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">Novo modelo Sound Effects v2 já</h3>
+            <p class="card-desc">Atualizações no pipeline de efeitos sonoros e novos presets para ambientes.</p>
+            <div class="time">1 semana atrás</div>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+  
+    document.querySelectorAll('.card').forEach(card=>{
+      card.tabIndex = 0;
+      card.addEventListener('keydown', e=>{
+        if(e.key === 'Enter' || e.key === ' '){
+          card.animate([{transform:'scale(1)'},{transform:'scale(.995)'}],{duration:120,iterations:1,fill:'forwards'});
+        }
+      });
+      card.addEventListener('click', ()=>{
+        alert('Abrir item (mock)');
+      });
+    });
+  </script>
+</body>
+</html>

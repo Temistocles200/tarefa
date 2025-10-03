@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desenvolvedores - Allinone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">Allinone</h1>
+                <div class="header-controls">
+                    <input type="checkbox" id="toggle-checkbox" class="toggle-checkbox">
+                    <label for="toggle-checkbox" class="toggle-label"></label>
+                    <span class="header-title">Desenvolvedores</span>
+                </div>
+            </div>
+           
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Plataforma Criativa</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="inicio">
+                            <span class="sidebar-icon">🏠</span>
+                            <span>Início</span>
+                        </li>
+                        <li class="sidebar-item" data-page="vozes">
+                            <span class="sidebar-icon">🎤</span>
+                            <span>Vozes</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Parque infantil</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="texto-para-fala">
+                            <span class="sidebar-icon">💬</span>
+                            <span>Texto para fala</span>
+                        </li>
+                        <li class="sidebar-item" data-page="modificador-de-voz">
+                            <span class="sidebar-icon">🔧</span>
+                            <span>Modificador de voz</span>
+                        </li>
+                        <li class="sidebar-item" data-page="efeitos-sonoros">
+                            <span class="sidebar-icon">🎵</span>
+                            <span>Efeitos sonoros</span>
+                        </li>
+                        <li class="sidebar-item" data-page="isolador-de-voz">
+                            <span class="sidebar-icon">🎯</span>
+                            <span>Isolador de Voz</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Produtos</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="estudio">
+                            <span class="sidebar-icon">🎬</span>
+                            <span>Estúdio</span>
+                        </li>
+                        <li class="sidebar-item" data-page="musica">
+                            <span class="sidebar-icon">🎵</span>
+                            <span>Música</span>
+                        </li>
+                        <li class="sidebar-item" data-page="dublagem">
+                            <span class="sidebar-icon">🎭</span>
+                            <span>Dublagem</span>
+                        </li>
+                        <li class="sidebar-item" data-page="fala-para-texto">
+                            <span class="sidebar-icon">💬</span>
+                            <span>Fala para texto</span>
+                        </li>
+                        <li class="sidebar-item" data-page="audio-nativo">
+                            <span class="sidebar-icon">🔊</span>
+                            <span>Áudio nativo</span>
+                        </li>
+                        <li class="sidebar-item" data-page="producoes">
+                            <span class="sidebar-icon">🎬</span>
+                            <span>Produções</span>
+                            <span class="badge">Beta</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item active" data-page="desenvolvedores">
+                            <span class="sidebar-icon">👨💻</span>
+                            <span>Desenvolvedores</span>
+                        </li>
+                        <li class="sidebar-item" data-page="notificacoes">
+                            <span class="sidebar-icon">🔔</span>
+                            <span>Notificações</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="user-avatar">RT</div>
+                        <div class="user-details">
+                            <span class="user-name">Richard Temístocles</span>
+                            <span class="user-workspace">My Workspace</span>
+                        </div>
+                        <button class="update-btn">Atualizar</button>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="central-area">
+                <div style="padding: 20px;">
+                    <div class="dev-header" style="background: #4CAF50; padding: 20px; border-radius: 10px; color: white; margin-bottom: 20px;">
+                        <h1 style="font-size: 24px; margin: 0;">Painel do Desenvolvedor</h1>
+                        <p style="margin: 10px 0 0 0;">Boa tarde, <span>Richard Temístocles</span></p>
+                    </div>
+                    
+                    <div class="workspace" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 20px;">
+                        <div class="dev-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center;">
+                            <i class="fas fa-code" style="font-size: 32px; color: #4CAF50; margin-bottom: 12px;"></i>
+                            <h3 style="font-size: 18px; margin-bottom: 10px;">API Documentation</h3>
+                            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Documentação completa da API</p>
+                            <button class="dev-btn" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px;">Acessar</button>
+                        </div>
+                        <div class="dev-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center;">
+                            <i class="fas fa-key" style="font-size: 32px; color: #2196F3; margin-bottom: 12px;"></i>
+                            <h3 style="font-size: 18px; margin-bottom: 10px;">API Keys</h3>
+                            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Gerencie suas chaves de API</p>
+                            <button class="dev-btn" style="background: #2196F3; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px;">Gerenciar</button>
+                        </div>
+                        <div class="dev-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center;">
+                            <i class="fas fa-chart-bar" style="font-size: 32px; color: #FF9800; margin-bottom: 12px;"></i>
+                            <h3 style="font-size: 18px; margin-bottom: 10px;">Analytics</h3>
+                            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Estatísticas de uso da API</p>
+                            <button class="dev-btn" style="background: #FF9800; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px;">Ver Stats</button>
+                        </div>
+                        <div class="dev-card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center;">
+                            <i class="fas fa-cogs" style="font-size: 32px; color: #9C27B0; margin-bottom: 12px;"></i>
+                            <h3 style="font-size: 18px; margin-bottom: 10px;">SDK & Tools</h3>
+                            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Ferramentas de desenvolvimento</p>
+                            <button class="dev-btn" style="background: #9C27B0; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px;">Download</button>
+                        </div>
+                    </div>
+                    
+                    <div class="library" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+                        <h2 style="margin-bottom: 15px;">Projetos de Integração</h2>
+                        <div style="display: grid; gap: 12px;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px;">
+                                <div>
+                                    <span style="font-weight: bold;">ElevenLabs TTS Integration</span>
+                                    <p style="color: #666; font-size: 14px; margin: 4px 0 0 0;">Integração completa com API de Text-to-Speech</p>
+                                </div>
+                                <button class="view-btn" style="background: #008CBA; color: white; border: none; padding: 8px 16px; cursor: pointer; border-radius: 5px;">Ver Código</button>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px;">
+                                <div>
+                                    <span style="font-weight: bold;">Voice Modifier API</span>
+                                    <p style="color: #666; font-size: 14px; margin: 4px 0 0 0;">API para modificação de características vocais</p>
+                                </div>
+                                <button class="view-btn" style="background: #008CBA; color: white; border: none; padding: 8px 16px; cursor: pointer; border-radius: 5px;">Ver Código</button>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px;">
+                                <div>
+                                    <span style="font-weight: bold;">Neural Voice Synthesis</span>
+                                    <p style="color: #666; font-size: 14px; margin: 4px 0 0 0;">Rede neural para síntese de voz avançada</p>
+                                </div>
+                                <button class="view-btn" style="background: #008CBA; color: white; border: none; padding: 8px 16px; cursor: pointer; border-radius: 5px;">Ver Código</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+                        <h2 style="margin-bottom: 15px;">Exemplo de Código</h2>
+                        <pre style="background: #f4f4f4; padding: 16px; border-radius: 8px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 14px;"><code>// Exemplo de integração com ElevenLabs API
+const elevenLabs = require('api');
+
+const client = new .Client({
+    apiKey: 'your-api-key-here'
+});
+
+async function generateSpeech(text, voiceId) {
+    try {
+        const audio = await client.textToSpeech({
+            text: text,
+            voice_id: voiceId,
+            model_id: 'eleven_v3'
+        });
+        
+        return audio;
+    } catch (error) {
+        console.error('Erro:', error);
+    }
+}</code></pre>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 20px; background: #4CAF50; color: white; margin-top: 20px; border-radius: 10px;">
+                        <p>Desenvolvido por Richard Temístocles - Allinone Team</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="navigation.js"></script>
+</body>
+</html>

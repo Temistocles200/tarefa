@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste TTS</title>
+</head>
+<body>
+    <h1>Teste de Texto para Fala</h1>
+    
+    <div>
+        <textarea id="textInput" placeholder="Digite seu texto aqui..." rows="4" cols="50"></textarea>
+        <br><br>
+        <button id="generateBtn" disabled>Gerar Áudio</button>
+        <span id="charCounter">0 caracteres</span>
+    </div>
+    
+    <div id="loadingOverlay" class="hidden">
+        <p>Gerando áudio...</p>
+    </div>
+    
+    <div id="audioPlayer" class="hidden">
+        <button id="playPauseBtn"><i class="fas fa-play"></i></button>
+        <button id="downloadBtn">Download</button>
+    </div>
+    
+    <div id="historyPanel" class="hidden">
+        <div id="historyList"></div>
+    </div>
+    
+    <style>
+        .hidden { display: none; }
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        textarea { width: 100%; }
+        button { padding: 10px; margin: 5px; }
+        #loadingOverlay { background: #f0f0f0; padding: 20px; }
+        #audioPlayer { margin-top: 20px; padding: 20px; background: #e0e0e0; }
+    </style>
+    
+    <script src="script.js"></script>
+</body>
+</html>

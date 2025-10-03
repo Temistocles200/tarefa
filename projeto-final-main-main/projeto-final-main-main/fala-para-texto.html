@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fala para Texto - Allinone</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">Allinone</h1>
+                <div class="header-controls">
+                    <input type="checkbox" id="toggle-checkbox" class="toggle-checkbox">
+                    <label for="toggle-checkbox" class="toggle-label"></label>
+                    <span class="header-title">Fala para Texto</span>
+                </div>
+            </div>
+            
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Plataforma Criativa</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="inicio">
+                            <span class="sidebar-icon">🏠</span>
+                            <span>Início</span>
+                        </li>
+                        <li class="sidebar-item" data-page="vozes">
+                            <span class="sidebar-icon">🎤</span>
+                            <span>Vozes</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Parque infantil</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="texto-para-fala">
+                            <span class="sidebar-icon">💬</span>
+                            <span>Texto para fala</span>
+                        </li>
+                        <li class="sidebar-item" data-page="modificador-de-voz">
+                            <span class="sidebar-icon">🔧</span>
+                            <span>Modificador de voz</span>
+                        </li>
+                        <li class="sidebar-item" data-page="efeitos-sonoros">
+                            <span class="sidebar-icon">🎵</span>
+                            <span>Efeitos sonoros</span>
+                        </li>
+                        <li class="sidebar-item" data-page="isolador-de-voz">
+                            <span class="sidebar-icon">🎯</span>
+                            <span>Isolador de Voz</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Produtos</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="estudio">
+                            <span class="sidebar-icon">🎬</span>
+                            <span>Estúdio</span>
+                        </li>
+                        <li class="sidebar-item" data-page="musica">
+                            <span class="sidebar-icon">🎵</span>
+                            <span>Música</span>
+                        </li>
+                        <li class="sidebar-item" data-page="dublagem">
+                            <span class="sidebar-icon">🎭</span>
+                            <span>Dublagem</span>
+                        </li>
+                        <li class="sidebar-item active" data-page="fala-para-texto">
+                            <span class="sidebar-icon">💬</span>
+                            <span>Fala para texto</span>
+                        </li>
+                        <li class="sidebar-item" data-page="audio-nativo">
+                            <span class="sidebar-icon">🔊</span>
+                            <span>Áudio nativo</span>
+                        </li>
+                        <li class="sidebar-item" data-page="producoes">
+                            <span class="sidebar-icon">🎬</span>
+                            <span>Produções</span>
+                            <span class="badge">Beta</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="desenvolvedores">
+                            <span class="sidebar-icon">👨💻</span>
+                            <span>Desenvolvedores</span>
+                        </li>
+                        <li class="sidebar-item" data-page="notificacoes">
+                            <span class="sidebar-icon">🔔</span>
+                            <span>Notificações</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="user-avatar">RT</div>
+                        <div class="user-details">
+                            <span class="user-name">Ricardo Temístocles</span>
+                            <span class="user-workspace">My Workspace</span>
+                        </div>
+                        <button class="update-btn">Atualizar</button>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="central-area">
+                <div style="padding: 20px;">
+                    <div style="margin-bottom: 32px;">
+                        <h1 style="font-size: 28px; margin-bottom: 8px;">Fala para texto</h1>
+                        <p style="color: #666; font-size: 16px;">Transcreva arquivos de áudio e vídeo com nosso modelo ASR líder do setor.</p>
+                    </div>
+
+                    <section style="margin-bottom: 32px;">
+                        <div style="position: relative; max-width: 400px;">
+                            <i class="fas fa-search" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #999;"></i>
+                            <input type="text" placeholder="Buscar transcrições..." id="search-input" style="width: 100%; padding: 12px 12px 12px 40px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 14px;">
+                        </div>
+                    </section>
+
+                    <section style="background: #f8f9fa; padding: 40px; border-radius: 12px; text-align: center; margin-bottom: 32px;">
+                        <i class="fas fa-file-audio" style="font-size: 48px; color: #6c757d; margin-bottom: 16px;"></i>
+                        <h3 style="margin-bottom: 8px; color: #333;">Nenhum arquivo transcrito</h3>
+                        <p style="color: #666; margin-bottom: 24px;">Tente enviar um arquivo para transcrição.</p>
+                        <button style="background: #3b82f6; color: white; border: none; padding: 16px 32px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 500;">
+                            <i class="fas fa-upload" style="margin-right: 8px;"></i>
+                            Transcrever arquivos
+                        </button>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="navigation.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const transcribeButton = document.querySelector('button[style*="background: #3b82f6"]');
+            const searchInput = document.getElementById('search-input');
+            
+            if (transcribeButton) {
+                transcribeButton.addEventListener('click', function() {
+                    alert("Você foi redirecionado para a página de transcrição.");
+                });
+            }
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    console.log('Buscando por:', this.value);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

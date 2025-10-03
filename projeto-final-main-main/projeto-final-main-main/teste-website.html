@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste do Website</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .error { background: #f8d7da; border-color: #f5c6cb; }
+        .warning { background: #fff3cd; border-color: #ffeaa7; }
+        button { padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Teste do Website Allinone</h1>
+    
+    <div class="test-section">
+        <h2>1. Teste de Conexão com Banco</h2>
+        <button class="btn-primary" onclick="testarBanco()">Testar Banco de Dados</button>
+        <div id="resultadoBanco"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>2. Teste de TTS (Texto para Fala)</h2>
+        <input type="text" id="textoTeste" placeholder="Digite um texto para testar..." style="width: 300px; padding: 8px;">
+        <button class="btn-success" onclick="testarTTS()">Testar TTS</button>
+        <div id="resultadoTTS"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>3. Teste de Navegação</h2>
+        <button class="btn-primary" onclick="testarNavegacao('inicio.html')">Página Inicial</button>
+        <button class="btn-primary" onclick="testarNavegacao('index.html')">Texto para Fala</button>
+        <button class="btn-primary" onclick="testarNavegacao('vozes.html')">Vozes</button>
+        <div id="resultadoNav"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>4. Teste de Arquivos</h2>
+        <button class="btn-success" onclick="verificarArquivos()">Verificar Arquivos</button>
+        <div id="resultadoArquivos"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>5. Acesso Rápido</h2>
+        <button class="btn-success" onclick="window.open('index.html', '_blank')">Abrir Website Principal</button>
+        <button class="btn-primary" onclick="window.open('tts-final.html', '_blank')">TTS Simples</button>
+        <button class="btn-danger" onclick="window.open('setup-tts.php', '_blank')">Configuração TTS</button>
+    </div>
+
+    <script>
+    async function testarBanco() {
+        const resultado = document.getElementById('resultadoBanco');
+        resultado.innerHTML = 'Testando conexão...';
+        
+        try {
+            const response = await fetch('db.php');
+            const text = await response.text();
+            
+            if (response.ok && !text.includes('Erro')) {
+                resultado.innerHTML = '<div class="success">✅ Banco conectado com sucesso!</div>';
+            } else {
+                resultado.innerHTML = '<div class="error">❌ Erro no banco: ' + text + '</div>';
+            }
+        } catch (error) {
+            resultado.innerHTML = '<div class="error">❌ Erro de conexão: ' + error.message + '</div>';
+        }
+    }
+    
+    function testarTTS() {
+        const texto = document.getElementById('textoTeste').value || 'Teste de áudio funcionando';
+        const resultado = document.getElementById('resultadoTTS');
+        
+        if (!('speechSynthesis' in window)) {
+            resultado.innerHTML = '<div class="error">❌ Navegador não suporta TTS</div>';
+            return;
+        }
+        
+        resultado.innerHTML = '<div class="warning">🔊 Gerando áudio...</div>';
+        
+        const utterance = new SpeechSynthesisUtterance(texto);
+        utterance.lang = 'pt-BR';
+        
+        utterance.onstart = function() {
+            resultado.innerHTML = '<div class="success">✅ TTS funcionando! Áudio sendo reproduzido.</div>';
+        };
+        
+        utterance.onerror = function(error) {
+            resultado.innerHTML = '<div class="error">❌ Erro no TTS: ' + error.error + '</div>';
+        };
+        
+        speechSynthesis.speak(utterance);
+    }
+    
+    function testarNavegacao(pagina) {
+        const resultado = document.getElementById('resultadoNav');
+        
+        fetch(pagina)
+            .then(response => {
+                if (response.ok) {
+                    resultado.innerHTML = '<div class="success">✅ Página ' + pagina + ' encontrada</div>';
+                } else {
+                    resultado.innerHTML = '<div class="error">❌ Página ' + pagina + ' não encontrada</div>';
+                }
+            })
+            .catch(error => {
+                resultado.innerHTML = '<div class="error">❌ Erro ao acessar ' + pagina + '</div>';
+            });
+    }
+    
+    function verificarArquivos() {
+        const resultado = document.getElementById('resultadoArquivos');
+        const arquivos = [
+            'style.css',
+            'script-fixed.js',
+            'navigation.js',
+            'db.php',
+            'api.php'
+        ];
+        
+        resultado.innerHTML = 'Verificando arquivos...';
+        let html = '<h4>Status dos Arquivos:</h4>';
+        let contador = 0;
+        
+        arquivos.forEach(arquivo => {
+            fetch(arquivo, { method: 'HEAD' })
+                .then(response => {
+                    if (response.ok) {
+                        html += '<div style="color: green;">✅ ' + arquivo + '</div>';
+                    } else {
+                        html += '<div style="color: red;">❌ ' + arquivo + '</div>';
+                    }
+                    contador++;
+                    if (contador === arquivos.length) {
+                        resultado.innerHTML = html;
+                    }
+                })
+                .catch(() => {
+                    html += '<div style="color: red;">❌ ' + arquivo + ' (erro)</div>';
+                    contador++;
+                    if (contador === arquivos.length) {
+                        resultado.innerHTML = html;
+                    }
+                });
+        });
+    }
+    
+    // Teste automático ao carregar
+    window.onload = function() {
+        console.log('🔧 Página de teste carregada');
+        console.log('📍 URL atual:', window.location.href);
+        console.log('🌐 Navegador:', navigator.userAgent);
+        console.log('🔊 TTS disponível:', 'speechSynthesis' in window);
+    };
+    </script>
+    
+    <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+        <h3>📋 Instruções:</h3>
+        <ol>
+            <li><strong>Teste o banco:</strong> Verifica se MySQL está funcionando</li>
+            <li><strong>Teste o TTS:</strong> Verifica se o áudio funciona</li>
+            <li><strong>Teste navegação:</strong> Verifica se as páginas existem</li>
+            <li><strong>Verifique arquivos:</strong> Confirma se todos os arquivos estão no lugar</li>
+            <li><strong>Use acesso rápido:</strong> Para abrir as páginas principais</li>
+        </ol>
+        
+        <h3>🚀 Próximos passos:</h3>
+        <ul>
+            <li>Se todos os testes passarem, seu website está funcionando</li>
+            <li>Acesse <code>index.html</code> para usar o sistema principal</li>
+            <li>Use <code>tts-final.html</code> para TTS simples</li>
+        </ul>
+    </div>
+</body>
+</html>

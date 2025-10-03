@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efeitos Sonoros - Allinone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sound-effects.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">Allinone</h1>
+                <div class="header-controls">
+                    <input type="checkbox" id="toggle-checkbox" class="toggle-checkbox">
+                    <label for="toggle-checkbox" class="toggle-label"></label>
+                    <span class="header-title">Efeitos Sonoros</span>
+                </div>
+            </div>
+           
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Plataforma Criativa</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="inicio">
+                            <span class="sidebar-icon">🏠</span>
+                            <span>Início</span>
+                        </li>
+                        <li class="sidebar-item" data-page="vozes">
+                            <span class="sidebar-icon">🎤</span>
+                            <span>Vozes</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Parque infantil</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="texto-para-fala">
+                            <span class="sidebar-icon">💬</span>
+                            <span>Texto para fala</span>
+                        </li>
+                        <li class="sidebar-item" data-page="modificador-de-voz">
+                            <span class="sidebar-icon">🔧</span>
+                            <span>Modificador de voz</span>
+                        </li>
+                        <li class="sidebar-item active" data-page="efeitos-sonoros">
+                            <span class="sidebar-icon">🎵</span>
+                            <span>Efeitos sonoros</span>
+                        </li>
+                        <li class="sidebar-item" data-page="isolador-de-voz">
+                            <span class="sidebar-icon">🎯</span>
+                            <span>Isolador de Voz</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Produtos</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="estudio">
+                            <span class="sidebar-icon">🎬</span>
+                            <span>Estúdio</span>
+                        </li>
+                        <li class="sidebar-item" data-page="musica">
+                            <span class="sidebar-icon">🎵</span>
+                            <span>Música</span>
+                        </li>
+                        <li class="sidebar-item" data-page="dublagem">
+                            <span class="sidebar-icon">🎭</span>
+                            <span>Dublagem</span>
+                        </li>
+                        <li class="sidebar-item" data-page="fala-para-texto">
+                            <span class="sidebar-icon">💬</span>
+                            <span>Fala para texto</span>
+                        </li>
+                        <li class="sidebar-item" data-page="audio-nativo">
+                            <span class="sidebar-icon">🔊</span>
+                            <span>Áudio nativo</span>
+                        </li>
+                        <li class="sidebar-item" data-page="producoes">
+                            <span class="sidebar-icon">🎬</span>
+                            <span>Produções</span>
+                            <span class="badge">Beta</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="desenvolvedores">
+                            <span class="sidebar-icon">👨💻</span>
+                            <span>Desenvolvedores</span>
+                        </li>
+                        <li class="sidebar-item" data-page="notificacoes">
+                            <span class="sidebar-icon">🔔</span>
+                            <span>Notificações</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="user-avatar">RT</div>
+                        <div class="user-details">
+                            <span class="user-name">Ricardo Temístocles</span>
+                            <span class="user-workspace">My Workspace</span>
+                        </div>
+                        <button class="update-btn">Atualizar</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="central-area">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h1>Efeitos sonoros</h1>
+                    <div class="header-actions">
+                        <button class="soundboard-btn">
+                            <i class="fas fa-sliders-h"></i>
+                            Mesa de Som
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <nav class="tabs">
+                        <button class="tab-btn active" data-tab="explorar">Explorar</button>
+                        <button class="tab-btn" data-tab="historico">Histórico</button>
+                        <button class="tab-btn" data-tab="favoritos">Favoritos</button>
+                    </nav>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="search-section">
+                    <div class="search-container">
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search"></i>
+                            <input type="search" id="searchInput" placeholder="Buscar efeitos sonoros..." class="search-input">
+                        </div>
+                        <div class="search-filters">
+                            <button class="filter-btn" id="categoryFilter">
+                                <i class="fas fa-plus"></i>
+                                Categoria
+                            </button>
+                            <button class="filter-btn" id="repetitionFilter">
+                                <i class="fas fa-plus"></i>
+                                Repetição
+                            </button>
+                            <button class="filter-btn" id="durationFilter">
+                                <i class="fas fa-plus"></i>
+                                Duração
+                            </button>
+                        </div>
+                        <div class="trending-dropdown">
+                            <select id="trendingSelect">
+                                <option value="trending">Trending</option>
+                                <option value="recent">Recentes</option>
+                                <option value="popular">Populares</option>
+                                <option value="alphabetical">Alfabética</option>
+                            </select>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Categories Grid -->
+                <div class="categories-grid" id="categoriesGrid">
+                    <div class="category-card" data-category="animais">
+                        <div class="category-image">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <h3>Animais</h3>
+                    </div>
+                    <div class="category-card" data-category="armas">
+                        <div class="category-image">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                        <h3>Armas</h3>
+                    </div>
+                    <div class="category-card" data-category="baixo">
+                        <div class="category-image">
+                            <i class="fas fa-volume-down"></i>
+                        </div>
+                        <h3>Baixo</h3>
+                    </div>
+                    <div class="category-card" data-category="braams">
+                        <div class="category-image">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Braams</h3>
+                    </div>
+                    <div class="category-card" data-category="clima">
+                        <div class="category-image">
+                            <i class="fas fa-cloud-rain"></i>
+                        </div>
+                        <h3>Clima</h3>
+                    </div>
+                    <div class="category-card" data-category="cordas">
+                        <div class="category-image">
+                            <i class="fas fa-guitar"></i>
+                        </div>
+                        <h3>Cordas</h3>
+                    </div>
+                    <div class="category-card" data-category="dispositivos">
+                        <div class="category-image">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Dispositivos</h3>
+                    </div>
+                    <div class="category-card" data-category="diversos">
+                        <div class="category-image">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </div>
+                        <h3>Diversos</h3>
+                    </div>
+                </div>
+
+                <!-- Sound Effects List -->
+                <div class="sound-effects-list" id="soundEffectsList">
+                    <div class="list-header">
+                        <div class="column-header">Descrição</div>
+                        <div class="column-header">Duração</div>
+                        <div class="column-header">Transferências</div>
+                    </div>
+
+                    <div class="sound-item">
+                        <div class="sound-info">
+                            <button class="play-btn" data-audio="bum-swoosh">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <div class="sound-details">
+                                <div class="sound-title">bum swoosh</div>
+                                <div class="sound-category">Explosões</div>
+                            </div>
+                            <div class="waveform">
+                                <canvas class="waveform-canvas" width="200" height="40"></canvas>
+                            </div>
+                        </div>
+                        <div class="sound-duration">4s</div>
+                        <div class="sound-downloads">
+                            <span class="download-count">169</span>
+                            <button class="download-btn">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="upgrade-banner">
+                        <div class="upgrade-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="upgrade-text">
+                            <span>Atualize seu plano para baixar efeitos sonoros</span>
+                        </div>
+                        <button class="upgrade-btn">Atualizar plano</button>
+                    </div>
+
+                    <div class="sound-item">
+                        <div class="sound-info">
+                            <button class="play-btn" data-audio="transitions-swoosh">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <div class="sound-details">
+                                <div class="sound-title">Transições Swoosh</div>
+                                <div class="sound-category">Uivos</div>
+                            </div>
+                            <div class="waveform">
+                                <canvas class="waveform-canvas" width="200" height="40"></canvas>
+                            </div>
+                        </div>
+                        <div class="sound-duration">1s</div>
+                        <div class="sound-downloads">
+                            <span class="download-count">103</span>
+                            <button class="download-btn">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sound-item">
+                        <div class="sound-info">
+                            <button class="play-btn" data-audio="tribal-bass">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <div class="sound-details">
+                                <div class="sound-title">Ação Militar Tribal Bass Pulse 120 bpm</div>
+                                <div class="sound-category">Baixo</div>
+                            </div>
+                            <div class="waveform">
+                                <canvas class="waveform-canvas" width="200" height="40"></canvas>
+                            </div>
+                        </div>
+                        <div class="sound-duration">4s</div>
+                        <div class="sound-downloads">
+                            <span class="download-count">147</span>
+                            <button class="download-btn">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sound-item">
+                        <div class="sound-info">
+                            <button class="play-btn" data-audio="sound-landscape">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <div class="sound-details">
+                                <div class="sound-title">Crie uma paisagem sonora</div>
+                                <div class="sound-category">Ambiente</div>
+                            </div>
+                            <div class="waveform">
+                                <canvas class="waveform-canvas" width="200" height="40"></canvas>
+                            </div>
+                        </div>
+                        <div class="sound-duration">2s</div>
+                        <div class="sound-downloads">
+                            <span class="download-count">89</span>
+                            <button class="download-btn">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Tip -->
+                <div class="search-tip">
+                    <div class="tip-content">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Use inglês para descobrir um som...</span>
+                        <p>Para melhores resultados, use inglês para descobrir seu som, mais idiomas em breve.</p>
+                    </div>
+                </div>
+            </main>
+
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="sound-effects.js"></script>
+    <script src="navigation.js"></script>
+    <script src="global-buttons.js"></script>
+</body>
+</html>

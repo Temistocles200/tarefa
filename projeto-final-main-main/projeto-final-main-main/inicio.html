@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - Allinone </title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">Allinone</h1>
+                <div class="header-controls">
+                    <input type="checkbox" id="toggle-checkbox" class="toggle-checkbox">
+                    <label for="toggle-checkbox" class="toggle-label"></label>
+                    <span class="header-title">Início</span>
+                </div>
+            </div>
+            
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Plataforma Criativa</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item active" data-page="inicio">
+                            <span class="sidebar-icon">🏠</span>
+                            <span>Início</span>
+                        </li>
+                        <li class="sidebar-item" data-page="vozes">
+                            <span class="sidebar-icon">🎤</span>
+                            <span>Vozes</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Parque infantil</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="texto-para-fala">
+                            <span class="sidebar-icon">💬</span>
+                            <span>Texto para fala</span>
+                        </li>
+                        <li class="sidebar-item" data-page="modificador-de-voz">
+                            <span class="sidebar-icon">🔧</span>
+                            <span>Modificador de voz</span>
+                        </li>
+                        <li class="sidebar-item" data-page="efeitos-sonoros">
+                            <span class="sidebar-icon">🎵</span>
+                            <span>Efeitos sonoros</span>
+                        </li>
+                        <li class="sidebar-item" data-page="isolador-de-voz">
+                            <span class="sidebar-icon">🎯</span>
+                            <span>Isolador de Voz</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Produtos</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="estudio">
+                            <span class="sidebar-icon">🎬</span>
+                            <span>Estúdio</span>
+                        </li>
+                        <li class="sidebar-item" data-page="musica">
+                            <span class="sidebar-icon">🎵</span>
+                            <span>Música</span>
+                        </li>
+                        <li class="sidebar-item" data-page="dublagem">
+                            <span class="sidebar-icon">🎭</span>
+                            <span>Dublagem</span>
+                        </li>
+                        <li class="sidebar-item" data-page="fala-para-texto">
+                            <span class="sidebar-icon">💬</span>
+                            <span>Fala para texto</span>
+                        </li>
+                        <li class="sidebar-item" data-page="audio-nativo">
+                            <span class="sidebar-icon">🔊</span>
+                            <span>Áudio nativo</span>
+                        </li>
+                        <li class="sidebar-item" data-page="producoes">
+                            <span class="sidebar-icon">🎬</span>
+                            <span>Produções</span>
+                            <span class="badge">Beta</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="desenvolvedores">
+                            <span class="sidebar-icon">👨💻</span>
+                            <span>Desenvolvedores</span>
+                        </li>
+                        <li class="sidebar-item" data-page="notificacoes">
+                            <span class="sidebar-icon">🔔</span>
+                            <span>Notificações</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="user-avatar">RT</div>
+                        <div class="user-details">
+                            <span class="user-name">Ricardo Temístocles</span>
+                            <span class="user-workspace">My Workspace</span>
+                        </div>
+                        <button class="update-btn">Atualizar</button>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="central-area">
+                <div style="padding: 20px; background: #f4f4f9; min-height: 100vh;">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; display: flex; justify-content: space-between; align-items: center; color: white; border-radius: 12px; margin-bottom: 24px;">
+                        <div>
+                            <h1 style="font-size: 24px; margin: 0;">Painel do ElevenLabs</h1>
+                        </div>
+                        <div>
+                            <p style="margin: 0;">Boa tarde, <span>Ricardo Temístocles</span></p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 20px;">
+                        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center;">
+                            <h3 style="font-size: 18px; margin-bottom: 10px;">Texto para Fala</h3>
+                            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Converta texto em fala natural</p>
+                            <button onclick="window.location.href='index.html'" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px;">Iniciar</button>
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center;">
+                            <h3 style="font-size: 18px; margin-bottom: 10px;">Modificador de Voz</h3>
+                            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Ajuste características da voz</p>
+                            <button onclick="window.location.href='modificador-de-voz.html'" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px;">Abrir</button>
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center;">
+                            <h3 style="font-size: 18px; margin-bottom: 10px;">Efeitos Sonoros</h3>
+                            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Adicione efeitos aos áudios</p>
+                            <button onclick="window.location.href='efeitos-sonoros.html'" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px;">Explorar</button>
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center;">
+                            <h3 style="font-size: 18px; margin-bottom: 10px;">Biblioteca de Vozes</h3>
+                            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">Explore vozes disponíveis</p>
+                            <button onclick="window.location.href='vozes.html'" style="background: #4CAF50; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px;">Visualizar</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="navigation.js"></script>
+</body>
+</html>
+                        </div>
+                    </div>
+                    
+                    <div style="background: #ffffff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 24px;">
+                        <h2 style="margin-bottom: 15px;">Recursos Recentes</h2>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px;">
+                            <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px;">
+                                <h4 style="margin-bottom: 8px;">Áudio Gerado - Projeto 1</h4>
+                                <p style="color: #666; font-size: 14px; margin-bottom: 12px;">Texto convertido em fala com voz Liam</p>
+                                <button style="background: #008CBA; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 5px;">Reproduzir</button>
+                            </div>
+                            <div style="padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px;">
+                                <h4 style="margin-bottom: 8px;">Voz Modificada - Teste</h4>
+                                <p style="color: #666; font-size: 14px; margin-bottom: 12px;">Ajustes de estabilidade aplicados</p>
+                                <button style="background: #008CBA; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 5px;">Ouvir</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px;">
+                        <p style="margin: 0;">Desenvolvido por Ricardo Temístocles - ElevenLabs Team</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script-fixed.js"></script>
+    <script src="navigation.js"></script>
+</body>
+</html>

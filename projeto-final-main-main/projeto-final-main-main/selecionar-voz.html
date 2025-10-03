@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Selecione uma voz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      margin: 0;
+      padding: 20px;
+      color: #111;
+    }
+
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .header span {
+      font-weight: 500;
+    }
+    .back {
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    
+    .banner {
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, #d8b4fe, #a78bfa);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      position: relative;
+      color: #111;
+    }
+    .banner-icon {
+      width: 50px;
+      height: 50px;
+      background: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-right: 12px;
+    }
+    .banner h3 {
+      margin: 0;
+      font-size: 14px;
+    }
+    .banner p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: #333;
+    }
+    .banner .close {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      cursor: pointer;
+    }
+
+    .search {
+      margin-bottom: 10px;
+    }
+    .search input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+  
+    .filter {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+    .filter span {
+      font-size: 14px;
+    }
+
+  
+    .category {
+      margin: 20px 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .category span {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .category a {
+      font-size: 13px;
+      color: #3b82f6;
+      text-decoration: none;
+    }
+
+   
+    .voice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #f2f2f2;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .voice:hover {
+      background-color: #f8fafc;
+    }
+    .voice.selected {
+      background-color: #eff6ff;
+      border-left: 3px solid #3b82f6;
+    }
+    .voice-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .avatar.alice { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+    .avatar.conta { background: linear-gradient(135deg, #0ea5e9, #06b6d4); }
+    .avatar.brian { background: linear-gradient(135deg, #eab308, #facc15); }
+    .avatar.callum { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+    .avatar.charlie { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    .avatar.vovo { background: linear-gradient(135deg, #facc15, #eab308); }
+    .avatar.mark { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
+    .avatar.cassidy { background: linear-gradient(135deg, #4ade80, #16a34a); }
+
+    .voice-text h4 {
+      margin: 0;
+      font-size: 14px;
+    }
+    .voice-text p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .play-btn {
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .play-btn:hover {
+      color: #3b82f6;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="back" onclick="goBack()">←</div>
+    <span>Selecione uma voz</span>
+  </div>
+
+  <!-- Banner -->
+  <div class="banner" id="banner">
+    <div class="banner-icon">⬤</div>
+    <div>
+      <h3>Biblioteca de Voz do Explorar</h3>
+      <p>Encontre vozes de alta qualidade da comunidade. Perfeito para qualquer ocasião.</p>
+    </div>
+    <div class="close" onclick="closeBanner()">✖</div>
+  </div>
+
+  <!-- Campo de busca -->
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Buscar vozes..." oninput="searchVoices()">
+  </div>
+
+  <!-- Filtro -->
+  <div class="filter" onclick="toggleFilter()">❤️ <span>Todas as vozes salvas</span></div>
+
+  <!-- Categoria Padrão -->
+  <div class="category">
+    <span>Padrão</span>
+    <a href="#" onclick="showAllDefault()">Ver tudo</a>
+  </div>
+
+  <!-- Vozes padrão -->
+  <div class="voice" data-voice="alice" onclick="selectVoice(this)">
+    <div class="voice-info">
+      <div class="avatar alice">A</div>
+      <div class="voice-text">
+        <h4>Alice</h4>
+        <p>Mulher clara, envolvente e amigável...</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="play-btn" onclick="playVoice(event, 'alice')">▶</span>
+      <span onclick="showVoiceOptions(event, 'alice')">⋮</span>
+    </div>
+  </div>
+
+  <div class="voice" data-voice="conta" onclick="selectVoice(this)">
+    <div class="voice-info">
+      <div class="avatar conta">C</div>
+      <div class="voice-text">
+        <h4>Conta</h4>
+        <p>Voz amigável e reconfortante pronta para...</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="play-btn" onclick="playVoice(event, 'conta')">▶</span>
+      <span onclick="showVoiceOptions(event, 'conta')">⋮</span>
+    </div>
+  </div>
+
+  <div class="voice" data-voice="brian" onclick="selectVoice(this)">
+    <div class="voice-info">
+      <div class="avatar brian">B</div>
+      <div class="voice-text">
+        <h4>Brian</h4>
+        <p>Homem de meia-idade com um tom...</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="play-btn" onclick="playVoice(event, 'brian')">▶</span>
+      <span onclick="showVoiceOptions(event, 'brian')">⋮</span>
+    </div>
+  </div>
+
+  <div class="voice" data-voice="callum" onclick="selectVoice(this)">
+    <div class="voice-info">
+      <div class="avatar callum">Ca</div>
+      <div class="voice-text">
+        <h4>Callum</h4>
+        <p>Borda enganosamente pedregosa, mas...</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="play-btn" onclick="playVoice(event, 'callum')">▶</span>
+      <span onclick="showVoiceOptions(event, 'callum')">⋮</span>
+    </div>
+  </div>
+
+  <div class="voice" data-voice="charlie" onclick="selectVoice(this)">
+    <div class="voice-info">
+      <div class="avatar charlie">Ch</div>
+      <div class="voice-text">
+        <h4>Charlie</h4>
+        <p>Um jovem australiano com uma voz...</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="play-btn" onclick="playVoice(event, 'charlie')">▶</span>
+      <span onclick="showVoiceOptions(event, 'charlie')">⋮</span>
+    </div>
+  </div>
+
+  <!-- Categoria Biblioteca de Voz -->
+  <div class="category">
+    <span>Biblioteca de Voz - Principais Escolhas para Você</span>
+    <a href="#" onclick="showAllLibrary()">Ver tudo</a>
+  </div>
+
+  <div class="voice" data-voice="vovo" onclick="selectVoice(this)">
+    <div class="voice-info">
+      <div class="avatar vovo">V</div>
+      <div class="voice-text">
+        <h4>Vovô Spuds Oxley</h4>
+        <p>Um avô simpático que sabe encantar seu...</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="play-btn" onclick="playVoice(event, 'vovo')">▶</span>
+      <span onclick="showVoiceOptions(event, 'vovo')">⋮</span>
+    </div>
+  </div>
+
+  <div class="voice" data-voice="mark" onclick="selectVoice(this)">
+    <div class="voice-info">
+      <div class="avatar mark">M</div>
+      <div class="voice-text">
+        <h4>Mark - Conversas Naturais</h4>
+        <p>Um jovem adulto casual falando de forma...</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="play-btn" onclick="playVoice(event, 'mark')">▶</span>
+      <span onclick="showVoiceOptions(event, 'mark')">⋮</span>
+    </div>
+  </div>
+
+  <div class="voice" data-voice="cassidy" onclick="selectVoice(this)">
+    <div class="voice-info">
+      <div class="avatar cassidy">C</div>
+      <div class="voice-text">
+        <h4>Cassidy</h4>
+        <p>Uma podcaster confiante com muita...</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="play-btn" onclick="playVoice(event, 'cassidy')">▶</span>
+      <span onclick="showVoiceOptions(event, 'cassidy')">⋮</span>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    function closeBanner() {
+      document.getElementById('banner').style.display = 'none';
+    }
+
+    function selectVoice(element) {
+      
+      document.querySelectorAll('.voice').forEach(v => v.classList.remove('selected'));
+      
+      
+      element.classList.add('selected');
+      
+      const voiceId = element.getAttribute('data-voice');
+      const voiceName = element.querySelector('h4').textContent;
+      
+     
+      localStorage.setItem('selectedVoice', JSON.stringify({
+        id: voiceId,
+        name: voiceName
+      }));
+      
+      setTimeout(() => {
+        goBack();
+      }, 500);
+    }
+
+    function playVoice(event, voiceId) {
+      event.stopPropagation();
+      
+      const playBtn = event.target;
+      
+      if (playBtn.textContent === '▶') {
+        playBtn.textContent = '⏸';
+        
+        
+        setTimeout(() => {
+          playBtn.textContent = '▶';
+        }, 2000);
+      } else {
+        playBtn.textContent = '▶';
+      }
+    }
+
+    function showVoiceOptions(event, voiceId) {
+      event.stopPropagation();
+      alert(`Opções para ${voiceId}: Favoritar, Compartilhar, Reportar`);
+    }
+
+    function searchVoices() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const voices = document.querySelectorAll('.voice');
+      
+      voices.forEach(voice => {
+        const name = voice.querySelector('h4').textContent.toLowerCase();
+        const description = voice.querySelector('p').textContent.toLowerCase();
+        
+        if (name.includes(query) || description.includes(query)) {
+          voice.style.display = 'flex';
+        } else {
+          voice.style.display = 'none';
+        }
+      });
+    }
+
+    function toggleFilter() {
+      alert('Filtro de vozes salvas ativado/desativado');
+    }
+
+    function showAllDefault() {
+      alert('Mostrando todas as vozes padrão');
+    }
+
+    function showAllLibrary() {
+      alert('Mostrando toda a biblioteca de vozes');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Texto para fala - Allinone </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="voice-sidebar.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">Allinone</h1>
+                <div class="header-controls">
+                    <input type="checkbox" id="toggle-checkbox" class="toggle-checkbox">
+                    <label for="toggle-checkbox" class="toggle-label"></label>
+                    <span class="header-title" id="pageTitle">Texto para fala</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Plataforma Criativa</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="inicio">
+                            <span class="sidebar-icon">🏠</span>
+                            <span>Início</span>
+                        </li>
+                        <li class="sidebar-item" data-page="vozes">
+                            <span class="sidebar-icon">🎤</span>
+                            <span>Vozes</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Parque infantil</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item active" data-page="texto-para-fala">
+                            <span class="sidebar-icon">💬</span>
+                            <span>Texto para fala</span>
+                        </li>
+                        <li class="sidebar-item" data-page="modificador-de-voz">
+                            <span class="sidebar-icon">🔧</span>
+                            <span>Modificador de voz</span>
+                        </li>
+                        <li class="sidebar-item" data-page="efeitos-sonoros">
+                            <span class="sidebar-icon">🎵</span>
+                            <span>Efeitos sonoros</span>
+                        </li>
+                        <li class="sidebar-item" data-page="isolador-de-voz">
+                            <span class="sidebar-icon">🎯</span>
+                            <span>Isolador de Voz</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Produtos</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="estudio">
+                            <span class="sidebar-icon">🎬</span>
+                            <span>Estúdio</span>
+                        </li>
+                        <li class="sidebar-item" data-page="musica">
+                            <span class="sidebar-icon">🎵</span>
+                            <span>Música</span>
+                        </li>
+                        <li class="sidebar-item" data-page="dublagem">
+                            <span class="sidebar-icon">🎭</span>
+                            <span>Dublagem</span>
+                        </li>
+                        <li class="sidebar-item" data-page="fala-para-texto">
+                            <span class="sidebar-icon">💬</span>
+                            <span>Fala para texto</span>
+                        </li>
+                        <li class="sidebar-item" data-page="audio-nativo">
+                            <span class="sidebar-icon">🔊</span>
+                            <span>Áudio nativo</span>
+                        </li>
+                        <li class="sidebar-item" data-page="producoes">
+                            <span class="sidebar-icon">🎬</span>
+                            <span>Produções</span>
+                            <span class="badge">Beta</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="desenvolvedores">
+                            <span class="sidebar-icon">👨💻</span>
+                            <span>Desenvolvedores</span>
+                        </li>
+                        <li class="sidebar-item" id="notificationsBtn">
+                            <span class="sidebar-icon">🔔</span>
+                            <span>Notificações</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="user-avatar">RT</div>
+                        <div class="user-details">
+                            <span class="user-name">Ricardo Temístocles</span>
+                            <span class="user-workspace">My Workspace</span>
+                        </div>
+                        <button class="update-btn">Atualizar</button>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="central-area" id="mainContent">
+                <div class="central-header">
+                    <div class="voice-indicator">
+                        <span class="voice-status"></span>
+                        <span class="voice-name">Alice</span>
+                    </div>
+                </div>
+
+                <section class="text-input-section">
+                    <textarea 
+                        id="textInput" 
+                        class="text-input" 
+                        placeholder="Comece a digitar aqui ou cole qualquer texto que você queira transformar em fala realista..."
+                        rows="12"
+                    ></textarea>
+                    
+                    <div class="input-controls">
+                        <span id="charCounter" class="char-counter">0 caracteres</span>
+                        <button id="generateBtn" class="generate-btn" disabled>
+                            <i class="fas fa-play"></i>
+                            Gerar Áudio
+                        </button>
+                    </div>
+
+                    <div id="audioPlayer" class="audio-player hidden">
+                        <div class="audio-controls">
+                            <button id="playPauseBtn" class="play-pause-btn">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <span class="audio-info">Áudio gerado com sucesso</span>
+                            <button id="downloadBtn" class="download-btn">
+                                <i class="fas fa-download"></i>
+                                Download
+                            </button>
+                        </div>
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="explore-section">
+                    <div class="explore-card">
+                        <div class="explore-content">
+                            <div class="explore-icon">
+                                <i class="fas fa-copy"></i>
+                                <i class="fas fa-file-text"></i>
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <div class="explore-text">
+                                <h3>Explore Mais Produtos</h3>
+                                <p>Locuções para vídeos, audiolivros, trocador de voz ou dublagem de vídeos. Descubra mais maneiras de usar o ElevenLabs.</p>
+                            </div>
+                        </div>
+                        <div class="explore-actions">
+                            <button class="explore-btn">Explorar</button>
+                            <button class="close-btn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="voice-options-section">
+                    <h2 class="section-title">Comece com</h2>
+                    <div class="voice-options-grid">
+                        <button class="voice-option" data-voice="story">
+                            <i class="fas fa-book-open"></i>
+                            <span>Narre uma história</span>
+                        </button>
+                        <button class="voice-option" data-voice="joke">
+                            <i class="fas fa-smile"></i>
+                            <span>Conte uma piada boba</span>
+                        </button>
+                        <button class="voice-option" data-voice="ad">
+                            <i class="fas fa-bullhorn"></i>
+                            <span>Grave um anúncio</span>
+                        </button>
+                        <button class="voice-option" data-voice="languages">
+                            <i class="fas fa-globe"></i>
+                            <span>Fale em diferentes idiomas</span>
+                        </button>
+                        <button class="voice-option" data-voice="drama">
+                            <i class="fas fa-theater-masks"></i>
+                            <span>Dirija uma cena dramática de filme</span>
+                        </button>
+                        <button class="voice-option" data-voice="game">
+                            <i class="fas fa-gamepad"></i>
+                            <span>Ouça um personagem de videogame</span>
+                        </button>
+                        <button class="voice-option" data-voice="podcast">
+                            <i class="fas fa-microphone"></i>
+                            <span>Apresente seu podcast</span>
+                        </button>
+                        <button class="voice-option" data-voice="meditation">
+                            <i class="fas fa-heart"></i>
+                            <span>Guia para uma aula de meditação</span>
+                        </button>
+                    </div>
+                </section>
+            </main>
+
+            <aside class="settings-panel">
+                <div class="settings-header">
+                    <button class="settings-tab active" id="configTab">Configurações</button>
+                    <button class="settings-tab" id="historyTab">Histórico</button>
+                </div>
+
+                <div class="experimental-card">
+                    <button class="close-btn">×</button>
+                    <div class="card-content">
+                        <div class="card-icon">V3</div>
+                        <div class="card-text">
+                            <h4>Experimente o Voice Design para v3</h4>
+                            <p>Crie vozes expressivas para o modelo Eleven v3 de Text to Speech</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <label class="settings-label">Voz</label>
+                    <div class="dropdown">
+                        <button class="dropdown-btn" id="voiceSelector">
+                            <span class="voice-indicator-small"></span>
+                            <span>Alice</span>
+                            <span class="dropdown-arrow">›</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <label class="settings-label">Modelo</label>
+                    <div class="modelo-card">
+                        <div class="modelo-info">
+                            <span class="modelo-badge">V2</span>
+                            <span>Onze Multilíngue v2</span>
+                        </div>
+                        <button class="modelo-btn">Experimente v3 (alfa)</button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <label class="settings-label">Velocidade</label>
+                    <input type="range" class="slider" min="0" max="100" value="30">
+                    <div class="slider-hints">
+                        <span>Mais devagar</span>
+                        <span>Mais rápido</span>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <label class="settings-label">Estabilidade</label>
+                    <input type="range" class="slider" min="0" max="100" value="40">
+                    <div class="slider-hints">
+                        <span>Mais variável</span>
+                        <span>Mais estável</span>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <label class="settings-label">Similaridade</label>
+                    <input type="range" class="slider" min="0" max="100" value="70">
+                    <div class="slider-hints">
+                        <span>Baixo</span>
+                        <span>Alto</span>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <label class="settings-label">Exagero de estilo</label>
+                    <input type="range" class="slider" min="0" max="100" value="10">
+                    <div class="slider-hints">
+                        <span>Nenhum</span>
+                        <span>Exagerado</span>
+                    </div>
+                </div>
+
+                <div class="settings-footer">
+                    <div class="toggle-section">
+                        <div class="toggle" id="speakerToggle"></div>
+                        <span>Aumento de volume do alto-falante</span>
+                    </div>
+                    <div class="reset-btn" onclick="resetSettings()">⟳ Redefinir valores</div>
+                </div>
+                
+                <div id="historyPanel" class="history-panel hidden">
+                    <div class="history-header">
+                        <h3>Histórico de Atividades</h3>
+                        <button class="clear-history-btn" onclick="clearHistory()">Limpar Histórico</button>
+                    </div>
+                    <div class="history-list" id="historyList">
+                        <div class="history-item">
+                            <div class="history-icon">🎤</div>
+                            <div class="history-content">
+                                <div class="history-title">Texto convertido em áudio</div>
+                                <div class="history-desc">"Olá, este é um teste de conversão..."</div>
+                                <div class="history-meta">
+                                    <span>Voz: Raquel</span>
+                                    <span>Hoje, 14:30</span>
+                                </div>
+                            </div>
+                            <button class="history-action">▶</button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p>Gerando áudio...</p>
+            </div>
+        </div>
+
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="navigation.js"></script>
+    <script src="voice-sidebar.js"></script>
+</body>
+</html>

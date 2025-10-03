@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTS - Teste Final</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
+        textarea { width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; }
+        button { padding: 12px 20px; margin: 10px 5px; border: none; border-radius: 5px; cursor: pointer; }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        #status { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .loading { background: #fff3cd; color: #856404; }
+    </style>
+</head>
+<body>
+    <h1>🎤 Conversor de Texto para Fala</h1>
+    
+    <div>
+        <label for="textoInput">Digite seu texto:</label><br>
+        <textarea id="textoInput" rows="5" placeholder="Digite aqui o texto que você quer converter em áudio..."></textarea>
+    </div>
+    
+    <div>
+        <button class="btn-primary" onclick="converter()">🎵 Converter para Áudio</button>
+        <button class="btn-secondary" onclick="limpar()">🗑️ Limpar</button>
+    </div>
+    
+    <div id="status"></div>
+    
+    <audio id="audioPlayer" controls style="display:none; width:100%; margin:10px 0;"></audio>
+    
+    <script>
+    function converter() {
+        const texto = document.getElementById('textoInput').value.trim();
+        
+        if (!texto) {
+            mostrarStatus('Por favor, digite um texto primeiro!', 'error');
+            return;
+        }
+        
+        mostrarStatus('Convertendo texto para áudio...', 'loading');
+        
+        // Usa Google Translate TTS diretamente
+        const url = 'https://translate.google.com/translate_tts?ie=UTF-8&tl=pt-br&client=tw-ob&q=' + encodeURIComponent(texto);
+        
+        const audio = document.getElementById('audioPlayer');
+        audio.src = url;
+        audio.style.display = 'block';
+        
+        audio.onloadstart = function() {
+            mostrarStatus('Carregando áudio...', 'loading');
+        };
+        
+        audio.oncanplay = function() {
+            mostrarStatus('✅ Áudio pronto! Clique em play para ouvir.', 'success');
+            audio.play();
+        };
+        
+        audio.onerror = function() {
+            mostrarStatus('❌ Erro ao carregar áudio. Tente novamente.', 'error');
+        };
+    }
+    
+    function limpar() {
+        document.getElementById('textoInput').value = '';
+        document.getElementById('audioPlayer').style.display = 'none';
+        document.getElementById('status').innerHTML = '';
+    }
+    
+    function mostrarStatus(mensagem, tipo) {
+        const status = document.getElementById('status');
+        status.innerHTML = mensagem;
+        status.className = tipo;
+    }
+    
+    // Permite converter com Enter
+    document.getElementById('textoInput').addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'Enter') {
+            converter();
+        }
+    });
+    </script>
+    
+    <div style="margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 5px;">
+        <h3>💡 Como usar:</h3>
+        <ul>
+            <li>Digite ou cole seu texto na caixa acima</li>
+            <li>Clique em "Converter para Áudio"</li>
+            <li>Aguarde o áudio carregar e reproduzir</li>
+            <li>Use Ctrl+Enter para converter rapidamente</li>
+        </ul>
+    </div>
+</body>
+</html>

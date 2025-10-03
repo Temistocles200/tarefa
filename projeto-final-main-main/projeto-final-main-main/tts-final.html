@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTS - Funcionando</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 700px; margin: 0 auto; background: #f5f5f5; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        textarea { width: 100%; padding: 15px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; resize: vertical; }
+        button { padding: 15px 25px; margin: 10px 5px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        .btn-green { background: #28a745; color: white; }
+        .btn-red { background: #dc3545; color: white; }
+        .btn-blue { background: #007bff; color: white; }
+        .btn-orange { background: #fd7e14; color: white; }
+        button:hover { opacity: 0.9; transform: translateY(-1px); }
+        #status { margin: 20px 0; padding: 15px; border-radius: 8px; font-weight: bold; text-align: center; }
+        .success { background: #d4edda; color: #155724; border: 2px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 2px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 2px solid #bee5eb; }
+        .warning { background: #fff3cd; color: #856404; border: 2px solid #ffeaa7; }
+        .controls { margin: 20px 0; text-align: center; }
+        .voice-controls { margin: 15px 0; }
+        select { padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; }
+        .speed-control { margin: 10px 0; }
+        input[type="range"] { width: 200px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="text-align: center; color: #333;">🎤 Conversor de Texto para Fala</h1>
+        
+        <div id="permissionAlert" class="warning">
+            ⚠️ <strong>Importante:</strong> Clique em qualquer botão primeiro para ativar o áudio no navegador.
+        </div>
+        
+        <div>
+            <label for="textoInput"><strong>Digite seu texto:</strong></label><br><br>
+            <textarea id="textoInput" rows="6" placeholder="Digite ou cole aqui o texto que você quer ouvir..."></textarea>
+        </div>
+        
+        <div class="voice-controls">
+            <label for="voiceSelect"><strong>Voz:</strong></label>
+            <select id="voiceSelect">
+                <option value="">Carregando...</option>
+            </select>
+            
+            <div class="speed-control">
+                <label for="speedRange"><strong>Velocidade:</strong></label>
+                <input type="range" id="speedRange" min="0.5" max="2" step="0.1" value="1">
+                <span id="speedValue">1.0x</span>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn-green" onclick="iniciarAudio()">🔊 Falar Texto</button>
+            <button class="btn-red" onclick="pararAudio()">⏹️ Parar</button>
+            <button class="btn-blue" onclick="testeRapido()">🧪 Teste</button>
+            <button class="btn-orange" onclick="ativarPermissao()">🔓 Ativar Áudio</button>
+        </div>
+        
+        <div id="status"></div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+            <h3>📋 Como usar:</h3>
+            <ol>
+                <li><strong>Primeiro:</strong> Clique em "🔓 Ativar Áudio" (obrigatório)</li>
+                <li><strong>Digite:</strong> Seu texto na caixa acima</li>
+                <li><strong>Clique:</strong> Em "🔊 Falar Texto"</li>
+                <li><strong>Ajuste:</strong> Velocidade e voz se necessário</li>
+            </ol>
+            
+            <h3>🔧 Solução de problemas:</h3>
+            <ul>
+                <li>Se não funcionar, clique em "🔓 Ativar Áudio" primeiro</li>
+                <li>Use Chrome, Firefox ou Edge (versões recentes)</li>
+                <li>Certifique-se que o som do computador está ligado</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+    let synth = window.speechSynthesis;
+    let voices = [];
+    let currentUtterance = null;
+    let audioAtivado = false;
+    
+    // Ativa permissão de áudio
+    function ativarPermissao() {
+        if (!synth) {
+            mostrarStatus('❌ Seu navegador não suporta síntese de voz.', 'error');
+            return;
+        }
+        
+        // Cria um utterance silencioso para ativar permissões
+        const teste = new SpeechSynthesisUtterance('');
+        teste.volume = 0;
+        synth.speak(teste);
+        
+        audioAtivado = true;
+        document.getElementById('permissionAlert').classList.add('hidden');
+        mostrarStatus('✅ Áudio ativado! Agora você pode usar o conversor.', 'success');
+        carregarVozes();
+    }
+    
+    function carregarVozes() {
+        voices = synth.getVoices();
+        const select = document.getElementById('voiceSelect');
+        select.innerHTML = '';
+        
+        if (voices.length === 0) {
+            select.innerHTML = '<option value="">Nenhuma voz encontrada</option>';
+            return;
+        }
+        
+        // Adiciona opção padrão
+        select.innerHTML = '<option value="">Voz padrão do sistema</option>';
+        
+        // Procura vozes em português primeiro
+        const vozesPortugues = voices.filter(voice => 
+            voice.lang.toLowerCase().includes('pt') || 
+            voice.name.toLowerCase().includes('portuguese') ||
+            voice.name.toLowerCase().includes('brasil') ||
+            voice.name.toLowerCase().includes('brazil')
+        );
+        
+        // Adiciona vozes em português
+        vozesPortugues.forEach((voice, index) => {
+            const option = document.createElement('option');
+            option.value = voices.indexOf(voice);
+            option.textContent = `${voice.name} (${voice.lang})`;
+            select.appendChild(option);
+        });
+        
+        // Se não encontrou vozes em português, adiciona algumas outras
+        if (vozesPortugues.length === 0) {
+            voices.slice(0, 5).forEach((voice, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${voice.name} (${voice.lang})`;
+                select.appendChild(option);
+            });
+        }
+    }
+    
+    function iniciarAudio() {
+        if (!audioAtivado) {
+            mostrarStatus('⚠️ Clique em "🔓 Ativar Áudio" primeiro!', 'warning');
+            return;
+        }
+        
+        const texto = document.getElementById('textoInput').value.trim();
+        
+        if (!texto) {
+            mostrarStatus('❌ Digite um texto primeiro!', 'error');
+            return;
+        }
+        
+        // Para qualquer fala anterior
+        synth.cancel();
+        
+        // Cria nova utterance
+        currentUtterance = new SpeechSynthesisUtterance(texto);
+        
+        // Configura voz
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (voiceSelect.value !== '' && voices[voiceSelect.value]) {
+            currentUtterance.voice = voices[voiceSelect.value];
+        }
+        
+        // Configura velocidade
+        const speed = document.getElementById('speedRange').value;
+        currentUtterance.rate = parseFloat(speed);
+        currentUtterance.pitch = 1;
+        currentUtterance.volume = 1;
+        
+        // Eventos
+        currentUtterance.onstart = function() {
+            mostrarStatus('🔊 Falando...', 'info');
+        };
+        
+        currentUtterance.onend = function() {
+            mostrarStatus('✅ Concluído!', 'success');
+        };
+        
+        currentUtterance.onerror = function(event) {
+            mostrarStatus('❌ Erro: ' + event.error, 'error');
+        };
+        
+        // Inicia a fala
+        try {
+            synth.speak(currentUtterance);
+        } catch (error) {
+            mostrarStatus('❌ Erro ao iniciar fala: ' + error.message, 'error');
+        }
+    }
+    
+    function pararAudio() {
+        if (synth) {
+            synth.cancel();
+            mostrarStatus('⏹️ Parado.', 'info');
+        }
+    }
+    
+    function testeRapido() {
+        document.getElementById('textoInput').value = 'Olá! Este é um teste do conversor de texto para fala. Se você está ouvindo isso, significa que está funcionando perfeitamente!';
+        iniciarAudio();
+    }
+    
+    function mostrarStatus(mensagem, tipo) {
+        const status = document.getElementById('status');
+        status.innerHTML = mensagem;
+        status.className = tipo;
+    }
+    
+    // Atualiza display da velocidade
+    document.getElementById('speedRange').addEventListener('input', function() {
+        document.getElementById('speedValue').textContent = this.value + 'x';
+    });
+    
+    // Carrega vozes
+    if (synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = carregarVozes;
+    }
+    setTimeout(carregarVozes, 500);
+    
+    // Atalho de teclado
+    document.getElementById('textoInput').addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'Enter') {
+            iniciarAudio();
+        }
+    });
+    
+    // Verifica suporte inicial
+    window.onload = function() {
+        if (!('speechSynthesis' in window)) {
+            mostrarStatus('❌ Seu navegador não suporta síntese de voz. Use Chrome, Firefox ou Edge mais recentes.', 'error');
+            document.getElementById('permissionAlert').classList.add('hidden');
+        } else {
+            mostrarStatus('🎯 Sistema carregado! Clique em "🔓 Ativar Áudio" para começar.', 'info');
+        }
+    };
+    </script>
+</body>
+</html>

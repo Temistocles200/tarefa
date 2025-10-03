@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TTS Funcional</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
+        textarea { width: 100%; padding: 15px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; }
+        button { padding: 15px 25px; margin: 10px 5px; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; }
+        .btn-primary { background: #28a745; color: white; }
+        .btn-secondary { background: #dc3545; color: white; }
+        .btn-info { background: #17a2b8; color: white; }
+        #status { margin: 15px 0; padding: 15px; border-radius: 8px; font-weight: bold; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .controls { margin: 20px 0; }
+        .voice-select { padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🎤 Conversor de Texto para Fala</h1>
+    
+    <div>
+        <label for="textoInput"><strong>Digite seu texto:</strong></label><br>
+        <textarea id="textoInput" rows="6" placeholder="Digite aqui o texto que você quer ouvir..."></textarea>
+    </div>
+    
+    <div class="controls">
+        <label for="voiceSelect">Escolha a voz:</label><br>
+        <select id="voiceSelect" class="voice-select">
+            <option value="">Carregando vozes...</option>
+        </select>
+    </div>
+    
+    <div>
+        <button class="btn-primary" onclick="falar()">🔊 Falar Texto</button>
+        <button class="btn-secondary" onclick="parar()">⏹️ Parar</button>
+        <button class="btn-info" onclick="testar()">🧪 Teste Rápido</button>
+    </div>
+    
+    <div id="status"></div>
+    
+    <script>
+    let synth = window.speechSynthesis;
+    let voices = [];
+    let currentUtterance = null;
+    
+    // Carrega as vozes disponíveis
+    function carregarVozes() {
+        voices = synth.getVoices();
+        const select = document.getElementById('voiceSelect');
+        select.innerHTML = '';
+        
+        // Filtra vozes em português
+        const vozesPortugues = voices.filter(voice => 
+            voice.lang.includes('pt') || 
+            voice.name.toLowerCase().includes('portuguese') ||
+            voice.name.toLowerCase().includes('brasil')
+        );
+        
+        if (vozesPortugues.length > 0) {
+            vozesPortugues.forEach((voice, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${voice.name} (${voice.lang})`;
+                select.appendChild(option);
+            });
+        } else {
+            // Se não encontrar vozes em português, usa as primeiras disponíveis
+            voices.slice(0, 10).forEach((voice, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${voice.name} (${voice.lang})`;
+                select.appendChild(option);
+            });
+        }
+        
+        mostrarStatus(`✅ ${voices.length} vozes carregadas!`, 'success');
+    }
+    
+    function falar() {
+        const texto = document.getElementById('textoInput').value.trim();
+        
+        if (!texto) {
+            mostrarStatus('❌ Por favor, digite um texto primeiro!', 'error');
+            return;
+        }
+        
+        if (!synth) {
+            mostrarStatus('❌ Seu navegador não suporta síntese de voz.', 'error');
+            return;
+        }
+        
+        // Para qualquer fala anterior
+        synth.cancel();
+        
+        // Cria nova utterance
+        currentUtterance = new SpeechSynthesisUtterance(texto);
+        
+        // Configura a voz selecionada
+        const voiceSelect = document.getElementById('voiceSelect');
+        if (voiceSelect.value !== '') {
+            currentUtterance.voice = voices[voiceSelect.value];
+        }
+        
+        // Configura parâmetros
+        currentUtterance.rate = 0.9;
+        currentUtterance.pitch = 1;
+        currentUtterance.volume = 1;
+        
+        // Eventos
+        currentUtterance.onstart = function() {
+            mostrarStatus('🔊 Falando...', 'info');
+        };
+        
+        currentUtterance.onend = function() {
+            mostrarStatus('✅ Concluído!', 'success');
+        };
+        
+        currentUtterance.onerror = function(event) {
+            mostrarStatus('❌ Erro: ' + event.error, 'error');
+        };
+        
+        // Inicia a fala
+        synth.speak(currentUtterance);
+    }
+    
+    function parar() {
+        if (synth) {
+            synth.cancel();
+            mostrarStatus('⏹️ Parado.', 'info');
+        }
+    }
+    
+    function testar() {
+        document.getElementById('textoInput').value = 'Olá! Este é um teste do conversor de texto para fala. Está funcionando perfeitamente!';
+        falar();
+    }
+    
+    function mostrarStatus(mensagem, tipo) {
+        const status = document.getElementById('status');
+        status.innerHTML = mensagem;
+        status.className = tipo;
+    }
+    
+    // Carrega vozes quando disponíveis
+    if (synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = carregarVozes;
+    }
+    
+    // Carrega vozes imediatamente se já estiverem disponíveis
+    setTimeout(carregarVozes, 100);
+    
+    // Atalho de teclado
+    document.getElementById('textoInput').addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'Enter') {
+            falar();
+        }
+    });
+    
+    // Verifica suporte
+    window.onload = function() {
+        if (!('speechSynthesis' in window)) {
+            mostrarStatus('❌ Seu navegador não suporta síntese de voz. Use Chrome, Firefox ou Edge.', 'error');
+        } else {
+            mostrarStatus('✅ Sistema pronto! Digite um texto e clique em "Falar Texto".', 'success');
+        }
+    };
+    </script>
+    
+    <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+        <h3>📋 Instruções:</h3>
+        <ul>
+            <li><strong>Digite</strong> seu texto na caixa acima</li>
+            <li><strong>Escolha</strong> uma voz da lista (opcional)</li>
+            <li><strong>Clique</strong> em "Falar Texto" ou use <kbd>Ctrl+Enter</kbd></li>
+            <li><strong>Use</strong> "Teste Rápido" para verificar se funciona</li>
+        </ul>
+        
+        <h3>🔧 Compatibilidade:</h3>
+        <p>Funciona em: Chrome, Firefox, Safari, Edge (versões recentes)</p>
+    </div>
+</body>
+</html>

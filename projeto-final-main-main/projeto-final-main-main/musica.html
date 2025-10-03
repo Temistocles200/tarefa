@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Música - Allinone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="music.css">
+    <link rel="stylesheet" href="voice-sidebar.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">Allinone</h1>
+                <div class="header-controls">
+                    <input type="checkbox" id="toggle-checkbox" class="toggle-checkbox">
+                    <label for="toggle-checkbox" class="toggle-label"></label>
+                    <span class="header-title">Música</span>
+                </div>
+            </div>
+           
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Plataforma Criativa</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="inicio">
+                            <span class="sidebar-icon">🏠</span>
+                            <span>Início</span>
+                        </li>
+                        <li class="sidebar-item" data-page="vozes">
+                            <span class="sidebar-icon">🎤</span>
+                            <span>Vozes</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Parque infantil</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="texto-para-fala">
+                            <span class="sidebar-icon">💬</span>
+                            <span>Texto para fala</span>
+                        </li>
+                        <li class="sidebar-item" data-page="modificador-de-voz">
+                            <span class="sidebar-icon">🔧</span>
+                            <span>Modificador de voz</span>
+                        </li>
+                        <li class="sidebar-item" data-page="efeitos-sonoros">
+                            <span class="sidebar-icon">🎵</span>
+                            <span>Efeitos sonoros</span>
+                        </li>
+                        <li class="sidebar-item" data-page="isolador-de-voz">
+                            <span class="sidebar-icon">🎯</span>
+                            <span>Isolador de Voz</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Produtos</h3>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="estudio">
+                            <span class="sidebar-icon">🎬</span>
+                            <span>Estúdio</span>
+                        </li>
+                        <li class="sidebar-item active" data-page="musica">
+                            <span class="sidebar-icon">🎵</span>
+                            <span>Música</span>
+                        </li>
+                        <li class="sidebar-item" data-page="dublagem">
+                            <span class="sidebar-icon">🎭</span>
+                            <span>Dublagem</span>
+                        </li>
+                        <li class="sidebar-item" data-page="fala-para-texto">
+                            <span class="sidebar-icon">💬</span>
+                            <span>Fala para texto</span>
+                        </li>
+                        <li class="sidebar-item" data-page="audio-nativo">
+                            <span class="sidebar-icon">🔊</span>
+                            <span>Áudio nativo</span>
+                        </li>
+                        <li class="sidebar-item" data-page="producoes">
+                            <span class="sidebar-icon">🎬</span>
+                            <span>Produções</span>
+                            <span class="badge">Beta</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-item" data-page="desenvolvedores">
+                            <span class="sidebar-icon">👨💻</span>
+                            <span>Desenvolvedores</span>
+                        </li>
+                        <li class="sidebar-item" data-page="notificacoes">
+                            <span class="sidebar-icon">🔔</span>
+                            <span>Notificações</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="user-avatar">RT</div>
+                        <div class="user-details">
+                            <span class="user-name">Ricardo Temístocles</span>
+                            <span class="user-workspace">My Workspace</span>
+                        </div>
+                        <button class="update-btn">Atualizar</button>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="central-area music-page">
+                <!-- Hero Section -->
+                <div class="music-hero">
+                    <div class="hero-background">
+                        <div class="gradient-orb orb-1"></div>
+                        <div class="gradient-orb orb-2"></div>
+                        <div class="gradient-orb orb-3"></div>
+                    </div>
+                    <div class="hero-content">
+                        <div class="hero-header">
+                            <div class="music-icon">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <h1>ElevenMusic</h1>
+                            <p>Transforme suas ideias em música com IA</p>
+                        </div>
+                        
+                        <div class="music-generator">
+                            <div class="input-section">
+                                <div class="input-wrapper">
+                                    <i class="fas fa-magic input-icon"></i>
+                                    <textarea id="musicInput" placeholder="Descreva a música que você quer criar... Ex: Uma melodia relaxante de piano com toques de jazz"></textarea>
+                                </div>
+                                <div class="input-footer">
+                                    <span class="char-count">0/500</span>
+                                </div>
+                            </div>
+                            
+                            <div class="generation-options">
+                                <div class="option-group">
+                                    <label>Duração:</label>
+                                    <div class="option-buttons">
+                                        <button class="option-btn active" data-duration="30">30s</button>
+                                        <button class="option-btn" data-duration="60">1min</button>
+                                        <button class="option-btn" data-duration="120">2min</button>
+                                        <button class="option-btn" data-duration="auto">Auto</button>
+                                    </div>
+                                </div>
+                                
+                                <div class="option-group">
+                                    <label>Estilo:</label>
+                                    <div class="option-buttons">
+                                        <button class="style-btn" data-style="classical">🎹 Clássico</button>
+                                        <button class="style-btn" data-style="jazz">🎷 Jazz</button>
+                                        <button class="style-btn" data-style="rock">🎸 Rock</button>
+                                        <button class="style-btn" data-style="electronic">🎵 Eletrônico</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button id="generateMusicBtn" class="generate-btn">
+                                <i class="fas fa-play"></i>
+                                <span>Gerar Música</span>
+                                <div class="btn-glow"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats Section -->
+                <div class="stats-section">
+                    <div class="stats-container">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number">9,197</span>
+                                <span class="stat-label">Créditos restantes</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number">0</span>
+                                <span class="stat-label">Músicas criadas</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-number">0</span>
+                                <span class="stat-label">Downloads</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Projects -->
+                <div class="projects-section">
+                    <div class="section-header">
+                        <h2>Projetos Recentes</h2>
+                        <button class="view-all-btn">Ver todos</button>
+                    </div>
+                    
+                    <div class="projects-grid">
+                        <div class="project-card empty">
+                            <div class="empty-state">
+                                <i class="fas fa-plus-circle"></i>
+                                <h3>Seu primeiro projeto</h3>
+                                <p>Comece criando sua primeira música com IA</p>
+                                <button class="start-btn">Começar agora</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Upgrade Banner -->
+                <div class="upgrade-banner">
+                    <div class="banner-content">
+                        <div class="banner-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="banner-text">
+                            <h3>Desbloqueie todo o potencial</h3>
+                            <p>Faça upgrade para downloads ilimitados e uso comercial</p>
+                        </div>
+                        <button class="upgrade-btn">
+                            <i class="fas fa-arrow-up"></i>
+                            Fazer Upgrade
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Voice Sidebar -->
+    <div id="voiceSidebar" class="voice-sidebar hidden">
+        <div class="voice-sidebar-header">
+            <div class="back" onclick="closeVoiceSidebar()">←</div>
+            <span>Selecione uma voz</span>
+        </div>
+        
+        <div class="voice-sidebar-content">
+            <!-- Banner -->
+            <div class="voice-banner">
+                <div class="banner-icon">⬤</div>
+                <div>
+                    <h3>Biblioteca de Voz do Explorar</h3>
+                    <p>Encontre vozes de alta qualidade da comunidade. Perfeito para qualquer ocasião.</p>
+                </div>
+                <div class="close" onclick="closeBanner()">✖</div>
+            </div>
+            
+            <!-- Campo de busca -->
+            <div class="voice-search-container">
+                <input type="text" id="voiceSearch" placeholder="Buscar vozes..." class="voice-search">
+            </div>
+            
+            <!-- Filtro -->
+            <div class="voice-filter">❤️ <span>Todas as vozes salvas</span></div>
+            
+            <!-- Categoria Padrão -->
+            <div class="voice-category">
+                <span>Padrão</span>
+                <a href="#">Ver tudo</a>
+            </div>
+            
+            <!-- Vozes padrão -->
+            <div class="voice-item" data-voice="alice" onclick="selectVoiceFromSidebar(this)">
+                <div class="voice-info">
+                    <div class="voice-avatar alice">A</div>
+                    <div class="voice-text">
+                        <h4>Alice</h4>
+                        <p>Mulher clara, envolvente e amigável...</p>
+                    </div>
+                </div>
+                <div class="voice-actions">
+                    <span class="play-btn" onclick="playVoicePreview(event, 'alice')">▶</span>
+                    <span onclick="showVoiceOptions(event, 'alice')">⋮</span>
+                </div>
+            </div>
+            
+            <div class="voice-item" data-voice="conta" onclick="selectVoiceFromSidebar(this)">
+                <div class="voice-info">
+                    <div class="voice-avatar conta">C</div>
+                    <div class="voice-text">
+                        <h4>Conta</h4>
+                        <p>Voz amigável e reconfortante pronta para...</p>
+                    </div>
+                </div>
+                <div class="voice-actions">
+                    <span class="play-btn" onclick="playVoicePreview(event, 'conta')">▶</span>
+                    <span onclick="showVoiceOptions(event, 'conta')">⋮</span>
+                </div>
+            </div>
+            
+            <div class="voice-item" data-voice="brian" onclick="selectVoiceFromSidebar(this)">
+                <div class="voice-info">
+                    <div class="voice-avatar brian">B</div>
+                    <div class="voice-text">
+                        <h4>Brian</h4>
+                        <p>Homem de meia-idade com um tom...</p>
+                    </div>
+                </div>
+                <div class="voice-actions">
+                    <span class="play-btn" onclick="playVoicePreview(event, 'brian')">▶</span>
+                    <span onclick="showVoiceOptions(event, 'brian')">⋮</span>
+                </div>
+            </div>
+            
+            <div class="voice-item" data-voice="callum" onclick="selectVoiceFromSidebar(this)">
+                <div class="voice-info">
+                    <div class="voice-avatar callum">Ca</div>
+                    <div class="voice-text">
+                        <h4>Callum</h4>
+                        <p>Borda enganosamente pedregosa, mas...</p>
+                    </div>
+                </div>
+                <div class="voice-actions">
+                    <span class="play-btn" onclick="playVoicePreview(event, 'callum')">▶</span>
+                    <span onclick="showVoiceOptions(event, 'callum')">⋮</span>
+                </div>
+            </div>
+            
+            <div class="voice-item" data-voice="charlie" onclick="selectVoiceFromSidebar(this)">
+                <div class="voice-info">
+                    <div class="voice-avatar charlie">Ch</div>
+                    <div class="voice-text">
+                        <h4>Charlie</h4>
+                        <p>Um jovem australiano com uma voz...</p>
+                    </div>
+                </div>
+                <div class="voice-actions">
+                    <span class="play-btn" onclick="playVoicePreview(event, 'charlie')">▶</span>
+                    <span onclick="showVoiceOptions(event, 'charlie')">⋮</span>
+                </div>
+            </div>
+            
+            <!-- Categoria Biblioteca de Voz -->
+            <div class="voice-category">
+                <span>Biblioteca de Voz - Principais Escolhas para Você</span>
+                <a href="#">Ver tudo</a>
+            </div>
+            
+            <div class="voice-item" data-voice="vovo" onclick="selectVoiceFromSidebar(this)">
+                <div class="voice-info">
+                    <div class="voice-avatar vovo">V</div>
+                    <div class="voice-text">
+                        <h4>Vovô Spuds Oxley</h4>
+                        <p>Um avô simpático que sabe encantar seu...</p>
+                    </div>
+                </div>
+                <div class="voice-actions">
+                    <span class="play-btn" onclick="playVoicePreview(event, 'vovo')">▶</span>
+                    <span onclick="showVoiceOptions(event, 'vovo')">⋮</span>
+                </div>
+            </div>
+            
+            <div class="voice-item" data-voice="mark" onclick="selectVoiceFromSidebar(this)">
+                <div class="voice-info">
+                    <div class="voice-avatar mark">M</div>
+                    <div class="voice-text">
+                        <h4>Mark - Conversas Naturais</h4>
+                        <p>Um jovem adulto casual falando de forma...</p>
+                    </div>
+                </div>
+                <div class="voice-actions">
+                    <span class="play-btn" onclick="playVoicePreview(event, 'mark')">▶</span>
+                    <span onclick="showVoiceOptions(event, 'mark')">⋮</span>
+                </div>
+            </div>
+            
+            <div class="voice-item" data-voice="cassidy" onclick="selectVoiceFromSidebar(this)">
+                <div class="voice-info">
+                    <div class="voice-avatar cassidy">C</div>
+                    <div class="voice-text">
+                        <h4>Cassidy</h4>
+                        <p>Uma podcaster confiante com muita...</p>
+                    </div>
+                </div>
+                <div class="voice-actions">
+                    <span class="play-btn" onclick="playVoicePreview(event, 'cassidy')">▶</span>
+                    <span onclick="showVoiceOptions(event, 'cassidy')">⋮</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sidebar Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+
+    <script src="script.js"></script>
+    <script src="navigation.js"></script>
+    <script src="global-buttons.js"></script>
+    <script src="voice-sidebar.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const generateBtn = document.getElementById('generateMusicBtn');
+            const musicInput = document.getElementById('musicInput');
+            const charCount = document.querySelector('.char-count');
+            const optionBtns = document.querySelectorAll('.option-btn');
+            const styleBtns = document.querySelectorAll('.style-btn');
+            const startBtn = document.querySelector('.start-btn');
+            const upgradeBtn = document.querySelector('.upgrade-btn');
+            
+            // Character counter
+            if (musicInput && charCount) {
+                musicInput.addEventListener('input', function() {
+                    const count = this.value.length;
+                    charCount.textContent = `${count}/500`;
+                    
+                    if (count > 500) {
+                        charCount.style.color = '#ef4444';
+                    } else {
+                        charCount.style.color = '#6b7280';
+                    }
+                });
+            }
+            
+            // Generate button
+            if (generateBtn && musicInput) {
+                generateBtn.addEventListener('click', function() {
+                    const inputValue = musicInput.value.trim();
+                    if (inputValue === '') {
+                        alert('Por favor, descreva a música que você quer criar.');
+                        return;
+                    }
+                    
+                    // Simulate generation
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Gerando...</span>';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-play"></i><span>Gerar Música</span><div class="btn-glow"></div>';
+                        this.disabled = false;
+                        alert('Música gerada com sucesso!');
+                    }, 3000);
+                });
+            }
+            
+            // Duration options
+            optionBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    optionBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Style options
+            styleBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    styleBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Start button
+            if (startBtn) {
+                startBtn.addEventListener('click', function() {
+                    document.getElementById('musicInput').focus();
+                });
+            }
+            
+            // Upgrade button
+            if (upgradeBtn) {
+                upgradeBtn.addEventListener('click', function() {
+                    alert('Redirecionando para página de upgrade...');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

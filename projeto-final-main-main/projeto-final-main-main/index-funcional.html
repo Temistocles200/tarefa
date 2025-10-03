@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allinone - TTS Funcional</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">Allinone</h1>
+                <div class="header-controls">
+                    <span class="header-title">Texto para fala</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <main class="central-area" style="width: 100%; max-width: 800px; margin: 0 auto; padding: 20px;">
+                <div class="central-header">
+                    <div class="voice-indicator">
+                        <span class="voice-status"></span>
+                        <span class="voice-name">Voz do Sistema</span>
+                    </div>
+                </div>
+
+                <section class="text-input-section">
+                    <textarea 
+                        id="textInput" 
+                        class="text-input" 
+                        placeholder="Digite aqui o texto que você quer transformar em fala..."
+                        rows="8"
+                        style="width: 100%; padding: 15px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; resize: vertical;"
+                    ></textarea>
+                    
+                    <div class="input-controls" style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                        <span id="charCounter" class="char-counter">0 caracteres</span>
+                        <button id="generateBtn" class="generate-btn" disabled style="padding: 12px 24px; background: #007bff; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px;">
+                            <i class="fas fa-play"></i>
+                            Gerar Áudio
+                        </button>
+                    </div>
+
+                    <div id="audioControls" class="audio-controls" style="display: none; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                        <button id="playBtn" style="padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 5px; margin-right: 10px; cursor: pointer;">
+                            <i class="fas fa-play"></i> Reproduzir
+                        </button>
+                        <button id="pauseBtn" style="padding: 10px 20px; background: #ffc107; color: #000; border: none; border-radius: 5px; margin-right: 10px; cursor: pointer;">
+                            <i class="fas fa-pause"></i> Pausar
+                        </button>
+                        <button id="stopBtn" style="padding: 10px 20px; background: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer;">
+                            <i class="fas fa-stop"></i> Parar
+                        </button>
+                        <div id="status" style="margin-top: 10px; font-weight: bold;"></div>
+                    </div>
+                </section>
+
+                <section class="voice-options-section" style="margin-top: 30px;">
+                    <h2 class="section-title">Exemplos Rápidos</h2>
+                    <div class="voice-options-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px;">
+                        <button class="voice-option" data-text="Era uma vez, em um reino muito distante, vivia uma princesa corajosa." style="padding: 15px; border: 1px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">
+                            <i class="fas fa-book-open"></i>
+                            <span>História</span>
+                        </button>
+                        <button class="voice-option" data-text="Por que os pássaros voam para o sul no inverno? Porque é longe demais para ir andando!" style="padding: 15px; border: 1px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">
+                            <i class="fas fa-smile"></i>
+                            <span>Piada</span>
+                        </button>
+                        <button class="voice-option" data-text="Bem-vindos ao nosso podcast! Hoje vamos falar sobre tecnologia." style="padding: 15px; border: 1px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">
+                            <i class="fas fa-microphone"></i>
+                            <span>Podcast</span>
+                        </button>
+                        <button class="voice-option" data-text="Respire fundo... Inspire paz... Expire tensão... Relaxe..." style="padding: 15px; border: 1px solid #ddd; border-radius: 8px; background: white; cursor: pointer;">
+                            <i class="fas fa-heart"></i>
+                            <span>Meditação</span>
+                        </button>
+                    </div>
+                </section>
+
+                <section style="margin-top: 30px; padding: 20px; background: #e9ecef; border-radius: 8px;">
+                    <h3>Configurações de Voz</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 15px;">
+                        <div>
+                            <label>Velocidade: <span id="speedValue">1.0</span></label>
+                            <input type="range" id="speedSlider" min="0.5" max="2" step="0.1" value="1" style="width: 100%;">
+                        </div>
+                        <div>
+                            <label>Tom: <span id="pitchValue">1.0</span></label>
+                            <input type="range" id="pitchSlider" min="0.5" max="2" step="0.1" value="1" style="width: 100%;">
+                        </div>
+                        <div>
+                            <label>Volume: <span id="volumeValue">1.0</span></label>
+                            <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1" style="width: 100%;">
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Sistema TTS Funcional
+        class SimpleTTS {
+            constructor() {
+                this.synth = window.speechSynthesis;
+                this.currentUtterance = null;
+                this.isPlaying = false;
+                this.init();
+            }
+
+            init() {
+                if (!this.synth) {
+                    alert('Seu navegador não suporta síntese de voz');
+                    return;
+                }
+
+                this.setupEvents();
+                this.loadVoices();
+                console.log('TTS inicializado');
+            }
+
+            setupEvents() {
+                const textInput = document.getElementById('textInput');
+                const charCounter = document.getElementById('charCounter');
+                const generateBtn = document.getElementById('generateBtn');
+                const playBtn = document.getElementById('playBtn');
+                const pauseBtn = document.getElementById('pauseBtn');
+                const stopBtn = document.getElementById('stopBtn');
+
+                // Contador de caracteres
+                textInput.addEventListener('input', () => {
+                    const count = textInput.value.length;
+                    charCounter.textContent = `${count} caracteres`;
+                    generateBtn.disabled = count === 0;
+                });
+
+                // Gerar áudio
+                generateBtn.addEventListener('click', () => this.generateAudio());
+
+                // Controles de reprodução
+                playBtn.addEventListener('click', () => this.play());
+                pauseBtn.addEventListener('click', () => this.pause());
+                stopBtn.addEventListener('click', () => this.stop());
+
+                // Exemplos rápidos
+                document.querySelectorAll('.voice-option').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        textInput.value = btn.dataset.text;
+                        textInput.dispatchEvent(new Event('input'));
+                    });
+                });
+
+                // Sliders
+                document.getElementById('speedSlider').addEventListener('input', (e) => {
+                    document.getElementById('speedValue').textContent = e.target.value;
+                });
+
+                document.getElementById('pitchSlider').addEventListener('input', (e) => {
+                    document.getElementById('pitchValue').textContent = e.target.value;
+                });
+
+                document.getElementById('volumeSlider').addEventListener('input', (e) => {
+                    document.getElementById('volumeValue').textContent = e.target.value;
+                });
+
+                // Atalho Ctrl+Enter
+                textInput.addEventListener('keydown', (e) => {
+                    if (e.ctrlKey && e.key === 'Enter') {
+                        this.generateAudio();
+                    }
+                });
+            }
+
+            loadVoices() {
+                const voices = this.synth.getVoices();
+                console.log(`${voices.length} vozes carregadas`);
+                
+                // Encontra vozes em português
+                this.portugueseVoices = voices.filter(voice => 
+                    voice.lang.toLowerCase().includes('pt')
+                );
+                
+                if (this.portugueseVoices.length > 0) {
+                    console.log(`${this.portugueseVoices.length} vozes em português encontradas`);
+                }
+            }
+
+            generateAudio() {
+                const text = document.getElementById('textInput').value.trim();
+                
+                if (!text) {
+                    this.showStatus('Digite um texto primeiro!', 'error');
+                    return;
+                }
+
+                this.stop(); // Para qualquer áudio anterior
+                
+                this.currentUtterance = new SpeechSynthesisUtterance(text);
+                
+                // Configura voz em português se disponível
+                if (this.portugueseVoices && this.portugueseVoices.length > 0) {
+                    this.currentUtterance.voice = this.portugueseVoices[0];
+                }
+
+                // Aplica configurações dos sliders
+                this.currentUtterance.rate = parseFloat(document.getElementById('speedSlider').value);
+                this.currentUtterance.pitch = parseFloat(document.getElementById('pitchSlider').value);
+                this.currentUtterance.volume = parseFloat(document.getElementById('volumeSlider').value);
+
+                // Events
+                this.currentUtterance.onstart = () => {
+                    this.isPlaying = true;
+                    this.showStatus('Reproduzindo áudio...', 'success');
+                    this.showControls();
+                };
+
+                this.currentUtterance.onend = () => {
+                    this.isPlaying = false;
+                    this.showStatus('Áudio concluído', 'info');
+                };
+
+                this.currentUtterance.onerror = (error) => {
+                    this.isPlaying = false;
+                    this.showStatus('Erro: ' + error.error, 'error');
+                };
+
+                // Inicia reprodução
+                this.synth.speak(this.currentUtterance);
+            }
+
+            play() {
+                if (this.currentUtterance && this.synth.paused) {
+                    this.synth.resume();
+                    this.showStatus('Reprodução retomada', 'success');
+                } else if (!this.isPlaying) {
+                    this.generateAudio();
+                }
+            }
+
+            pause() {
+                if (this.synth.speaking && !this.synth.paused) {
+                    this.synth.pause();
+                    this.showStatus('Reprodução pausada', 'warning');
+                }
+            }
+
+            stop() {
+                this.synth.cancel();
+                this.isPlaying = false;
+                this.showStatus('Reprodução parada', 'info');
+            }
+
+            showControls() {
+                document.getElementById('audioControls').style.display = 'block';
+            }
+
+            showStatus(message, type) {
+                const status = document.getElementById('status');
+                status.textContent = message;
+                status.className = `status-${type}`;
+                
+                const colors = {
+                    success: '#28a745',
+                    error: '#dc3545',
+                    warning: '#ffc107',
+                    info: '#17a2b8'
+                };
+                
+                status.style.color = colors[type] || '#333';
+            }
+        }
+
+        // Inicializa quando DOM estiver pronto
+        document.addEventListener('DOMContentLoaded', () => {
+            // Aguarda vozes carregarem
+            if (speechSynthesis.getVoices().length === 0) {
+                speechSynthesis.onvoiceschanged = () => {
+                    window.tts = new SimpleTTS();
+                };
+            } else {
+                window.tts = new SimpleTTS();
+            }
+        });
+
+        // Ativa áudio na primeira interação
+        document.addEventListener('click', function() {
+            if (window.speechSynthesis) {
+                const silent = new SpeechSynthesisUtterance('');
+                silent.volume = 0;
+                speechSynthesis.speak(silent);
+            }
+        }, { once: true });
+    </script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f8f9fa;
+        }
+
+        .container {
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            margin: 0;
+            font-size: 2em;
+        }
+
+        .header-title {
+            font-size: 1.2em;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .main-content {
+            padding: 20px;
+        }
+
+        .voice-indicator {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .voice-status {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #28a745;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .text-input-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .generate-btn:disabled {
+            background: #6c757d !important;
+            cursor: not-allowed;
+        }
+
+        .generate-btn:not(:disabled):hover {
+            background: #0056b3;
+            transform: translateY(-1px);
+        }
+
+        .voice-option:hover {
+            background: #f8f9fa !important;
+            border-color: #007bff !important;
+            transform: translateY(-2px);
+        }
+
+        .section-title {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        button {
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        input[type="range"] {
+            margin-top: 5px;
+        }
+
+        .status-success { color: #28a745; }
+        .status-error { color: #dc3545; }
+        .status-warning { color: #ffc107; }
+        .status-info { color: #17a2b8; }
+    </style>
+</body>
+</html>

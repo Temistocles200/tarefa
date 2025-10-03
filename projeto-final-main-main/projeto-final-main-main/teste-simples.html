@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste TTS Simples</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 600px; 
+            margin: 50px auto; 
+            padding: 20px; 
+            background: #f5f5f5; 
+        }
+        .container { 
+            background: white; 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+        }
+        textarea { 
+            width: 100%; 
+            height: 120px; 
+            padding: 15px; 
+            border: 2px solid #ddd; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            resize: vertical; 
+        }
+        button { 
+            padding: 15px 25px; 
+            margin: 10px 5px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: bold; 
+        }
+        .btn-primary { background: #007bff; color: white; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-warning { background: #ffc107; color: #000; }
+        button:hover { opacity: 0.9; transform: translateY(-1px); }
+        .status { 
+            margin: 15px 0; 
+            padding: 15px; 
+            border-radius: 8px; 
+            font-weight: bold; 
+            text-align: center; 
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        .warning { background: #fff3cd; color: #856404; }
+        .info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 Teste TTS Simples</h1>
+        <p>Digite um texto e teste o sistema de texto para fala:</p>
+        
+        <textarea id="texto" placeholder="Digite aqui o texto que você quer ouvir...">Olá! Este é um teste do sistema de texto para fala. Se você está ouvindo isso, significa que está funcionando perfeitamente!</textarea>
+        
+        <div>
+            <button class="btn-primary" onclick="falar()">🔊 Falar</button>
+            <button class="btn-warning" onclick="pausar()">⏸️ Pausar</button>
+            <button class="btn-danger" onclick="parar()">⏹️ Parar</button>
+            <button class="btn-success" onclick="testarVozes()">🎯 Testar Vozes</button>
+        </div>
+        
+        <div id="status" class="status info">Pronto para usar! Clique em "Falar" para testar.</div>
+        
+        <div style="margin-top: 20px;">
+            <h3>Configurações:</h3>
+            <label>Velocidade: <span id="speedValue">1.0</span></label><br>
+            <input type="range" id="speed" min="0.5" max="2" step="0.1" value="1" style="width: 100%;" onchange="updateSpeed()">
+            
+            <br><br>
+            <label>Tom: <span id="pitchValue">1.0</span></label><br>
+            <input type="range" id="pitch" min="0.5" max="2" step="0.1" value="1" style="width: 100%;" onchange="updatePitch()">
+        </div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+            <h3>📋 Como usar:</h3>
+            <ol>
+                <li>Digite ou cole seu texto na caixa acima</li>
+                <li>Clique em "🔊 Falar" para ouvir</li>
+                <li>Use os controles para pausar/parar</li>
+                <li>Ajuste velocidade e tom conforme necessário</li>
+            </ol>
+            
+            <h3>🔧 Compatibilidade:</h3>
+            <p>Funciona em: Chrome, Firefox, Safari, Edge (versões recentes)</p>
+        </div>
+    </div>
+
+    <script>
+        let synth = window.speechSynthesis;
+        let currentUtterance = null;
+        let voices = [];
+
+        // Carrega vozes disponíveis
+        function loadVoices() {
+            voices = synth.getVoices();
+            console.log(`${voices.length} vozes carregadas`);
+            
+            // Filtra vozes em português
+            const ptVoices = voices.filter(voice => 
+                voice.lang.toLowerCase().includes('pt') || 
+                voice.name.toLowerCase().includes('portuguese')
+            );
+            
+            if (ptVoices.length > 0) {
+                console.log(`${ptVoices.length} vozes em português encontradas`);
+                showStatus(`✅ ${ptVoices.length} vozes em português disponíveis`, 'success');
+            } else {
+                showStatus(`⚠️ ${voices.length} vozes disponíveis (nenhuma em português)`, 'warning');
+            }
+        }
+
+        function falar() {
+            const texto = document.getElementById('texto').value.trim();
+            
+            if (!texto) {
+                showStatus('❌ Digite um texto primeiro!', 'error');
+                return;
+            }
+
+            if (!synth) {
+                showStatus('❌ Seu navegador não suporta TTS', 'error');
+                return;
+            }
+
+            // Para qualquer fala anterior
+            synth.cancel();
+
+            // Cria nova utterance
+            currentUtterance = new SpeechSynthesisUtterance(texto);
+            
+            // Configura voz em português se disponível
+            const ptVoices = voices.filter(voice => voice.lang.toLowerCase().includes('pt'));
+            if (ptVoices.length > 0) {
+                currentUtterance.voice = ptVoices[0];
+            }
+
+            // Aplica configurações
+            currentUtterance.rate = parseFloat(document.getElementById('speed').value);
+            currentUtterance.pitch = parseFloat(document.getElementById('pitch').value);
+            currentUtterance.volume = 1;
+
+            // Events
+            currentUtterance.onstart = function() {
+                showStatus('🔊 Falando...', 'info');
+            };
+
+            currentUtterance.onend = function() {
+                showStatus('✅ Concluído!', 'success');
+            };
+
+            currentUtterance.onerror = function(event) {
+                showStatus('❌ Erro: ' + event.error, 'error');
+            };
+
+            // Inicia a fala
+            synth.speak(currentUtterance);
+        }
+
+        function pausar() {
+            if (synth.speaking && !synth.paused) {
+                synth.pause();
+                showStatus('⏸️ Pausado', 'warning');
+            } else if (synth.paused) {
+                synth.resume();
+                showStatus('▶️ Retomado', 'info');
+            }
+        }
+
+        function parar() {
+            synth.cancel();
+            showStatus('⏹️ Parado', 'info');
+        }
+
+        function testarVozes() {
+            loadVoices();
+            
+            if (voices.length === 0) {
+                showStatus('⚠️ Nenhuma voz encontrada. Aguarde...', 'warning');
+                return;
+            }
+
+            const ptVoices = voices.filter(v => v.lang.toLowerCase().includes('pt'));
+            const info = `
+                Total: ${voices.length} vozes<br>
+                Português: ${ptVoices.length} vozes<br>
+                Primeira voz PT: ${ptVoices[0]?.name || 'Nenhuma'}
+            `;
+            
+            showStatus(info, 'info');
+        }
+
+        function updateSpeed() {
+            const value = document.getElementById('speed').value;
+            document.getElementById('speedValue').textContent = value;
+        }
+
+        function updatePitch() {
+            const value = document.getElementById('pitch').value;
+            document.getElementById('pitchValue').textContent = value;
+        }
+
+        function showStatus(message, type) {
+            const status = document.getElementById('status');
+            status.innerHTML = message;
+            status.className = `status ${type}`;
+        }
+
+        // Inicialização
+        window.onload = function() {
+            // Verifica suporte
+            if (!('speechSynthesis' in window)) {
+                showStatus('❌ Seu navegador não suporta TTS. Use Chrome, Firefox ou Edge.', 'error');
+                return;
+            }
+
+            // Carrega vozes
+            if (synth.onvoiceschanged !== undefined) {
+                synth.onvoiceschanged = loadVoices;
+            }
+            
+            // Carrega vozes imediatamente se já disponíveis
+            setTimeout(loadVoices, 100);
+
+            // Ativa áudio na primeira interação
+            document.addEventListener('click', function() {
+                const silent = new SpeechSynthesisUtterance('');
+                silent.volume = 0;
+                synth.speak(silent);
+            }, { once: true });
+
+            showStatus('✅ Sistema carregado! Digite um texto e clique em "Falar".', 'success');
+        };
+
+        // Atalho Ctrl+Enter
+        document.getElementById('texto').addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                falar();
+            }
+        });
+    </script>
+</body>
+</html>

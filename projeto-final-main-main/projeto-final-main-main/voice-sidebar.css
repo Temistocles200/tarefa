@@ -1,0 +1,225 @@
+/* Voice Sidebar Styles */
+.voice-sidebar {
+    position: fixed;
+    top: 0;
+    right: -500px;
+    width: 500px;
+    height: 100vh;
+    background-color: white;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1001;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+    font-family: Arial, sans-serif;
+}
+
+.voice-sidebar.show {
+    right: 0;
+}
+
+.voice-sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    border-bottom: 1px solid #f2f2f2;
+    background-color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.voice-sidebar-header .back {
+    font-size: 20px;
+    cursor: pointer;
+    color: #111;
+}
+
+.voice-sidebar-header span {
+    font-weight: 500;
+    color: #111;
+}
+
+.voice-sidebar-content {
+    padding: 20px;
+}
+
+/* Banner */
+.voice-banner {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #d8b4fe, #a78bfa);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    position: relative;
+    color: #111;
+}
+
+.banner-icon {
+    width: 50px;
+    height: 50px;
+    background: #fff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-right: 12px;
+}
+
+.voice-banner h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.voice-banner p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #333;
+}
+
+.voice-banner .close {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    cursor: pointer;
+}
+
+/* Busca */
+.voice-search-container {
+    margin-bottom: 10px;
+}
+
+.voice-search {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    outline: none;
+}
+
+/* Filtro */
+.voice-filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+/* Categorias */
+.voice-category {
+    margin: 20px 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.voice-category span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.voice-category a {
+    font-size: 13px;
+    color: #3b82f6;
+    text-decoration: none;
+}
+
+/* Lista de vozes */
+.voice-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f2f2f2;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.voice-item:hover {
+    background-color: #f8fafc;
+}
+
+.voice-item.selected {
+    background-color: #eff6ff;
+    border-left: 3px solid #3b82f6;
+}
+
+.voice-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.voice-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.voice-avatar.alice { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+.voice-avatar.conta { background: linear-gradient(135deg, #0ea5e9, #06b6d4); }
+.voice-avatar.brian { background: linear-gradient(135deg, #eab308, #facc15); }
+.voice-avatar.callum { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+.voice-avatar.charlie { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.voice-avatar.vovo { background: linear-gradient(135deg, #facc15, #eab308); }
+.voice-avatar.mark { background: linear-gradient(135deg, #38bdf8, #0ea5e9); }
+.voice-avatar.cassidy { background: linear-gradient(135deg, #4ade80, #16a34a); }
+
+.voice-text h4 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.voice-text p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.voice-actions {
+    display: flex;
+    gap: 10px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.play-btn {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.play-btn:hover {
+    color: #3b82f6;
+}
+
+/* Classe para elementos ocultos */
+.hidden {
+    display: none !important;
+}
+
+/* Overlay para sidebar */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar-overlay.hidden {
+    display: none;
+}
